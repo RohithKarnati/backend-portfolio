@@ -60,7 +60,7 @@ public class TerminalContentService {
                 %s""".formatted(
                 profileService.getEmail(),
                 profileService.getLinkedinUrl(),
-                "https://github.com/" + ProfileService.GITHUB_USERNAME
+                ProfileService.GITHUB_PROFILE_URL
         );
     }
 
@@ -164,7 +164,7 @@ public class TerminalContentService {
                 entry.description(),
                 entry.problem(),
                 entry.approach(),
-                entry.githubUrl()
+                entry.githubUrl() != null ? entry.githubUrl() : "Coming soon"
         );
     }
 

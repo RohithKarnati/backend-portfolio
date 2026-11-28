@@ -40,6 +40,15 @@ public class TerminalService {
         String commandName = tokens.get(0);
         List<String> arguments = tokens.subList(1, tokens.size());
 
+        // "--help" / "-h" on their own behave like "help"; "<cmd> --help" behaves like "help <cmd>".
+        if (isHelpFlag(commandName)) {
+            commandName = "help";
+            arguments = List.of();
+        } else if (arguments.stream().anyMatch(TerminalService::isHelpFlag)) {
+            arguments = List.of(commandName);
+            commandName = "help";
+        }
+
         Optional<TerminalCommand> command = registry.find(commandName);
         if (command.isEmpty()) {
             return TerminalResponse.error(line, commandName + ": command not found", path);
@@ -49,6 +58,10 @@ public class TerminalService {
         return result.error()
                 ? TerminalResponse.error(line, result.output(), result.currentPath())
                 : TerminalResponse.text(line, result.output(), result.currentPath());
+    }
+
+    private static boolean isHelpFlag(String token) {
+        return token.equals("--help") || token.equals("-h");
     }
 
     private static boolean isBlank(String value) {

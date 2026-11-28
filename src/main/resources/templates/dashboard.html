@@ -4,15 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rohith Kumar | Backend Engineer</title>
+    <title>Rohith Kumar | Senior Backend Engineer (Java / Spring Boot)</title>
     <meta name="description"
-          content="Rohith Kumar — Backend Engineer specializing in Java, Spring Boot, Microservices and DevOps automation.">
+          content="Rohith Kumar, Senior Backend Engineer (Java / Spring Boot). Builds and scales microservices: 1,500+ RPS, 500+ downstream clients, &lt;150 ms average latency, across three regions.">
+    <link rel="canonical" href="https://rohithkarnati.com/">
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rohith Kumar">
+    <meta property="og:url" content="https://rohithkarnati.com/">
+    <meta property="og:title" content="Rohith Kumar | Senior Backend Engineer (Java / Spring Boot)">
+    <meta property="og:description"
+          content="Rohith Kumar, Senior Backend Engineer (Java / Spring Boot). Builds and scales microservices: 1,500+ RPS, 500+ downstream clients, &lt;150 ms average latency, across three regions.">
+    <meta property="og:image" content="https://rohithkarnati.com/images/favicon.png">
+    <meta name="twitter:card" content="summary">
 
     <th:block th:replace="~{fragments/head :: favicon}"></th:block>
     <link rel="stylesheet" th:href="@{/dashboard.css}">
 </head>
 
 <body class="dashboard-bg">
+
+<a class="skip-link" href="#top">Skip to content</a>
 
 <div id="mouseGlow" class="mouse-glow" aria-hidden="true"></div>
 
@@ -26,13 +39,13 @@
         </button>
 
         <nav id="navLinks" class="nav-links">
-            <a href="#work">Work</a>
+            <a href="#work">Experience</a>
             <a href="#projects">Projects</a>
-            <a href="#notes">Notes</a>
+            <a href="#notes">Writing</a>
             <a href="#tech-stack">Tech Stack</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
-            <a class="nav-dev-link" th:href="@{/developer}">Developer Mode</a>
+            <a class="nav-dev-link" th:href="@{/developer}" title="Browse this portfolio in a Linux-style terminal">Open Terminal</a>
         </nav>
     </div>
 </header>
@@ -42,15 +55,13 @@
     <!-- HERO -->
     <section class="hero">
         <div class="hero-left">
-            <div class="hero-badge"><span class="badge-dot"></span> AVAILABLE FOR COLLABORATION</div>
-
             <h1 class="hero-title">
-                <span class="hero-title-line">Backend</span>
+                <span class="hero-title-line">Senior Backend</span>
                 <span class="hero-title-line">Engineer<span class="accent-dot">.</span></span>
             </h1>
 
             <p class="hero-description">
-                Backend Engineer specializing in <span class="highlight">Java, Spring Boot, Microservices</span>
+                Senior Backend Engineer specializing in <span class="highlight">Java, Spring Boot, Microservices</span>
                 and DevOps automation. I enjoy solving complex engineering problems and building reliable
                 systems that perform at scale.
             </p>
@@ -78,7 +89,7 @@
     <!-- ABOUT -->
     <section class="section" id="about">
         <div class="section-header">
-            <span class="section-eyebrow">~/about</span>
+            <span class="section-eyebrow" aria-hidden="true">~/about</span>
             <h2 class="section-title">About</h2>
         </div>
 
@@ -87,8 +98,8 @@
                 <p>
                     I'm a Senior Backend Engineer with 5+ years of experience building and scaling
                     high-performance distributed systems — designing microservices that handle
-                    1,500+ RPS and support 500+ downstream clients globally, with sub-150ms latency
-                    requirements.
+                    1,500+ RPS and support 500+ downstream clients across three regions at
+                    &lt;150 ms average latency.
                 </p>
                 <p>
                     My focus is backend systems end-to-end: Java, Spring Boot, databases, distributed
@@ -97,9 +108,9 @@
                 </p>
                 <p>
                     I hold a B.E. in Electronics &amp; Communication Engineering and I'm currently a
-                    Senior Software Engineer working on Morgan Stanley's Datalink platform — a
-                    microservices data-abstraction layer serving 500+ downstream users with a
-                    sub-150ms SLA.
+                    Senior Backend Engineer working on Morgan Stanley's Datalink platform — a
+                    microservices data-abstraction layer serving 500+ downstream clients at
+                    &lt;150 ms average latency and distributing 50M+ rows per day.
                 </p>
             </div>
 
@@ -119,8 +130,8 @@
     <!-- EXPERIENCE / DEPLOYMENT HISTORY -->
     <section class="section" id="work">
         <div class="section-header">
-            <span class="section-eyebrow">systemctl status --history</span>
-            <h2 class="section-title">Deployment History</h2>
+            <span class="section-eyebrow" aria-hidden="true">systemctl status --history</span>
+            <h2 class="section-title">Experience</h2>
             <p class="section-subtitle">Professional experience.</p>
         </div>
 
@@ -151,7 +162,7 @@
     <!-- ENGINEERING HIGHLIGHTS -->
     <section class="section">
         <div class="section-header">
-            <span class="section-eyebrow">capabilities</span>
+            <span class="section-eyebrow" aria-hidden="true">capabilities</span>
             <h2 class="section-title">Engineering Highlights</h2>
             <p class="section-subtitle">The kind of problems I like solving.</p>
         </div>
@@ -159,7 +170,7 @@
         <div class="highlights-grid">
             <div class="highlight-card">
                 <h3>API Design</h3>
-                <p>Built REST APIs for exact-match, cross-reference and criteria-based queries across four database engines.</p>
+                <p>Built REST APIs for exact-match, cross-reference and criteria-based queries across multiple database engines.</p>
             </div>
             <div class="highlight-card">
                 <h3>Microservices</h3>
@@ -179,38 +190,36 @@
     <!-- TECH STACK -->
     <section class="section" id="tech-stack">
         <div class="section-header">
-            <span class="section-eyebrow">SELECT * FROM skills;</span>
-            <h2 class="section-title">Tech Stack</h2>
+            <span class="section-eyebrow" aria-hidden="true">SELECT * FROM skills;</span>
+            <h2 class="section-title">Skills &amp; Tech Stack</h2>
         </div>
 
         <div class="stack-grid">
             <div class="stack-card" th:each="category : ${techStack}">
                 <h3 th:text="${category.name}">Category</h3>
-                <div class="stack-pills">
-                    <span class="pill" th:each="item : ${category.items}" th:text="${item}">Item</span>
-                </div>
+                <ul class="stack-pills" role="list">
+                    <li class="pill" th:each="item : ${category.items}" th:text="${item}">Item</li>
+                </ul>
             </div>
         </div>
 
-        <div class="cert-block">
-            <span class="cert-label">Certifications</span>
-            <div class="cert-list">
-                <a class="pill pill-link" th:each="cert : ${certifications}" th:href="${cert.url}"
-                   th:text="${cert.name}" target="_blank" rel="noopener noreferrer">Certification</a>
-            </div>
-        </div>
+        <p class="cert-line">
+            <span class="cert-label">Certifications:</span>
+            <th:block th:each="cert, iter : ${certifications}"><a th:href="${cert.url}" th:text="${cert.name}"
+               target="_blank" rel="noopener noreferrer">Certification</a><th:block th:unless="${iter.last}"> · </th:block></th:block>
+        </p>
     </section>
 
     <!-- GITHUB ACTIVITY -->
     <section class="section">
         <div class="section-header">
-            <span class="section-eyebrow">github</span>
+            <span class="section-eyebrow" aria-hidden="true">github</span>
             <h2 class="section-title">GitHub Activity</h2>
         </div>
 
         <div th:if="${github != null}" class="github-card">
             <div class="github-profile">
-                <img th:if="${github.avatar_url}" th:src="${github.avatar_url}"
+                <img th:if="${github.avatar_url}" th:src="${github.avatar_url}" width="56" height="56" loading="lazy"
                      th:alt="'GitHub avatar for ' + ${github.login}" class="github-avatar">
                 <div>
                     <div class="github-username" th:text="'@' + ${github.login}">@username</div>
@@ -237,18 +246,22 @@
             </div>
         </div>
 
-        <div th:if="${github == null}" class="github-card github-card-unavailable">
-            <p>GitHub data unavailable</p>
+        <!--/* GitHub API unreachable and nothing cached yet: show a static profile link instead of an error. */-->
+        <div th:if="${github == null}" class="github-card github-card-fallback">
+            <p>Code, practice projects and this site's source are on GitHub.</p>
+            <a class="btn btn-secondary" th:href="${githubProfileUrl}"
+               href="https://github.com/RohithKarnati" target="_blank" rel="noopener noreferrer">View my GitHub profile ↗</a>
         </div>
     </section>
 
     <!-- PROJECTS -->
     <section class="section" id="projects">
         <div class="section-header">
-            <span class="section-eyebrow">projects</span>
+            <span class="section-eyebrow" aria-hidden="true">projects</span>
             <h2 class="section-title">Projects</h2>
         </div>
 
+        <h3 class="subsection-title subsection-title-first">Featured</h3>
         <div class="projects-grid">
             <th:block th:each="project : ${projects}" th:if="${project.category == 'Featured'}">
                 <div th:replace="~{fragments/project-card :: projectCard(${project})}"></div>
@@ -256,12 +269,12 @@
         </div>
 
         <div class="subsection-header">
-            <h3 class="subsection-title">LLD / Fundamentals</h3>
-            <p class="subsection-subtitle">Practice projects built to sharpen low-level design and OOP fundamentals — not production systems.</p>
+            <h3 class="subsection-title">Practice / Fundamentals</h3>
+            <p class="subsection-subtitle">Smaller projects built to practise low-level design, OOP and Spring Boot fundamentals — not production systems.</p>
         </div>
 
         <div class="projects-grid">
-            <th:block th:each="project : ${projects}" th:if="${project.category == 'LLD / Fundamentals'}">
+            <th:block th:each="project : ${projects}" th:if="${project.category == 'Practice / Fundamentals'}">
                 <div th:replace="~{fragments/project-card :: projectCard(${project})}"></div>
             </th:block>
         </div>
@@ -270,15 +283,15 @@
     <!-- NOTES / WRITING -->
     <section class="section" id="notes">
         <div class="section-header">
-            <span class="section-eyebrow">tail -f writing.log</span>
-            <h2 class="section-title">Notes</h2>
+            <span class="section-eyebrow" aria-hidden="true">tail -f writing.log</span>
+            <h2 class="section-title">Writing</h2>
             <p class="section-subtitle">Longer-form write-ups on backend problems I've worked through.</p>
         </div>
 
         <div class="timeline">
             <article class="timeline-entry" th:each="note : ${notes}">
                 <div class="entry-status"
-                     th:classappend="${note.status == 'PRODUCTION'} ? 'status-production' : (${note.status == 'DRAFT'} ? 'status-draft' : 'status-archived')">
+                     th:classappend="${note.status == 'PUBLISHED'} ? 'status-production' : (${note.status == 'DRAFT'} ? 'status-draft' : 'status-archived')">
                     [<span th:text="${note.status}">STATUS</span>]
                 </div>
 
@@ -287,6 +300,7 @@
                         <h3 class="entry-role" th:text="${note.title}">Title</h3>
                     </div>
                     <p class="entry-summary" th:text="${note.summary}">Summary</p>
+                    <p th:if="${note.status == 'DRAFT'}" class="entry-draft-note">Draft: full write-up in progress.</p>
                 </div>
             </article>
         </div>
@@ -295,19 +309,19 @@
     <!-- INTERESTS -->
     <section class="section">
         <div class="section-header">
-            <span class="section-eyebrow">interests</span>
+            <span class="section-eyebrow" aria-hidden="true">interests</span>
             <h2 class="section-title">Interests</h2>
         </div>
 
-        <div class="interests-row">
-            <span class="interest-chip">Linux</span>
-            <span class="interest-chip">Backend Architecture</span>
-            <span class="interest-chip">Problem Solving</span>
-            <span class="interest-chip">Mathematics</span>
-            <span class="interest-chip">System Performance</span>
-            <span class="interest-chip">Query Optimization</span>
-            <span class="interest-chip">Learning New Technologies</span>
-        </div>
+        <ul class="interests-row" role="list">
+            <li class="interest-chip">Linux</li>
+            <li class="interest-chip">Backend Architecture</li>
+            <li class="interest-chip">Problem Solving</li>
+            <li class="interest-chip">Mathematics</li>
+            <li class="interest-chip">System Performance</li>
+            <li class="interest-chip">Query Optimization</li>
+            <li class="interest-chip">Learning New Technologies</li>
+        </ul>
 
         <div class="achievements">
             <span class="achievements-label">Achievements</span>
@@ -321,7 +335,7 @@
     <!-- PERSONAL INFO / CONTACT -->
     <section class="section" id="contact">
         <div class="section-header">
-            <span class="section-eyebrow">contact</span>
+            <span class="section-eyebrow" aria-hidden="true">contact</span>
             <h2 class="section-title">Let's Talk</h2>
         </div>
 
@@ -330,12 +344,12 @@
                 <div><dt>Location</dt><dd th:text="${location}">Location</dd></div>
                 <div><dt>Role</dt><dd th:text="${role}">Role</dd></div>
                 <div><dt>Primary Stack</dt><dd>Java / Spring Boot</dd></div>
-                <div><dt>Availability</dt><dd>Open to opportunities</dd></div>
+                <div><dt>Availability</dt><dd>Open to work</dd></div>
             </dl>
 
             <div class="contact-actions">
                 <a class="contact-btn" href="mailto:rohithkumar0902@gmail.com">Email</a>
-                <a class="contact-btn" th:href="${github != null} ? ${github.html_url} : 'https://github.com/RohithKarnati'"
+                <a class="contact-btn" th:href="${githubProfileUrl}"
                    target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="contact-btn" href="https://www.linkedin.com/in/rohithkarnati"
                    target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -355,14 +369,14 @@
         </div>
 
         <div class="footer-links">
-            <a th:href="${github != null} ? ${github.html_url} : 'https://github.com/RohithKarnati'"
+            <a th:href="${githubProfileUrl}"
                target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/rohithkarnati" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:rohithkumar0902@gmail.com">Email</a>
             <a href="/resume.pdf" download>Resume</a>
         </div>
 
-        <a class="footer-dev-link" th:href="@{/developer}">Developer Mode →</a>
+        <a class="footer-dev-link" th:href="@{/developer}">Open Terminal →</a>
     </div>
 </footer>
 

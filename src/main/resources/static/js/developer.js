@@ -86,15 +86,18 @@
             return;
         }
 
-        const firstWord = trimmed.split(/\s+/)[0].toLowerCase();
+        const words = trimmed.split(/\s+/);
+        const firstWord = words[0].toLowerCase();
+        // "clear --help" / "history -h" go to the backend's help instead of running locally.
+        const wantsHelp = words.slice(1).some((w) => w === "--help" || w === "-h");
 
-        if (firstWord === "clear") {
+        if (firstWord === "clear" && !wantsHelp) {
             commandHistory.push(trimmed);
             clearTerminal();
             return;
         }
 
-        if (firstWord === "history") {
+        if (firstWord === "history" && !wantsHelp) {
             appendEcho(trimmed);
             printHistory();
             commandHistory.push(trimmed);

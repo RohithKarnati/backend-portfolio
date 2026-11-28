@@ -10,5 +10,10 @@ public interface TerminalCommand {
 
     String description();
 
+    /** One-line usage synopsis shown by {@code help <command>} and {@code <command> --help}. */
+    default String usage() {
+        return name();
+    }
+
     CommandOutput execute(CommandContext context);
 }

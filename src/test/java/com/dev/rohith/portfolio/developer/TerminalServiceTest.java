@@ -6,6 +6,8 @@ import com.dev.rohith.portfolio.developer.command.impl.AboutCommand;
 import com.dev.rohith.portfolio.developer.command.impl.CatCommand;
 import com.dev.rohith.portfolio.developer.command.impl.ChangeDirectoryCommand;
 import com.dev.rohith.portfolio.developer.command.impl.ContactCommand;
+import com.dev.rohith.portfolio.developer.command.impl.DateCommand;
+import com.dev.rohith.portfolio.developer.command.impl.EchoCommand;
 import com.dev.rohith.portfolio.developer.command.impl.ExperienceCommand;
 import com.dev.rohith.portfolio.developer.command.impl.GithubCommand;
 import com.dev.rohith.portfolio.developer.command.impl.HelpCommand;
@@ -13,6 +15,9 @@ import com.dev.rohith.portfolio.developer.command.impl.ListCommand;
 import com.dev.rohith.portfolio.developer.command.impl.ProjectsCommand;
 import com.dev.rohith.portfolio.developer.command.impl.PwdCommand;
 import com.dev.rohith.portfolio.developer.command.impl.SkillsCommand;
+import com.dev.rohith.portfolio.developer.command.impl.TreeCommand;
+import com.dev.rohith.portfolio.developer.command.impl.UnameCommand;
+import com.dev.rohith.portfolio.developer.command.impl.UptimeCommand;
 import com.dev.rohith.portfolio.developer.command.impl.WhoAmICommand;
 import com.dev.rohith.portfolio.developer.dto.TerminalRequest;
 import com.dev.rohith.portfolio.developer.dto.TerminalResponse;
@@ -62,7 +67,12 @@ class TerminalServiceTest {
                 new SkillsCommand(content),
                 new ProjectsCommand(content),
                 new GithubCommand(content),
-                new ContactCommand(content)
+                new ContactCommand(content),
+                new EchoCommand(),
+                new TreeCommand(fileSystem),
+                new DateCommand(),
+                new UnameCommand(),
+                new UptimeCommand()
         );
 
         registry = new CommandRegistry(commands);
@@ -126,7 +136,7 @@ class TerminalServiceTest {
 
         assertThat(response.type()).isEqualTo("TEXT");
         assertThat(response.output()).contains("backend.txt");
-        assertThat(response.output().lines().count()).isEqualTo(6); // one file per tech category
+        assertThat(response.output().lines().count()).isEqualTo(7); // one file per tech category
     }
 
     @Test
@@ -179,7 +189,7 @@ class TerminalServiceTest {
     @Test
     void catFileInSubdirectoryUsingRelativePath() {
         TerminalResponse response = terminalService.run(
-                new TerminalRequest("cat experience/senior-software-engineer.txt", HOME));
+                new TerminalRequest("cat experience/senior-backend-engineer.txt", HOME));
 
         assertThat(response.type()).isEqualTo("TEXT");
         assertThat(response.output()).contains("Morgan Stanley").contains("[PRODUCTION]");
@@ -231,5 +241,100 @@ class TerminalServiceTest {
 
         assertThat(response.type()).isEqualTo("TEXT");
         assertThat(response.currentPath()).isEqualTo(HOME + "/experience");
+    }
+
+    // --- help / --help -------------------------------------------------------
+
+    @Test
+    void helpListsEveryRegisteredCommand() {
+        String output = terminalService.run(new TerminalRequest("help", HOME)).output();
+
+        for (TerminalCommand command : registry.all()) {
+            assertThat(output).as("help should mention '%s'", command.name()).contains(command.name());
+        }
+        assertThat(output).contains("clear").contains("history");
+    }
+
+    @Test
+    void bareHelpFlagsBehaveLikeHelp() {
+        String help = terminalService.run(new TerminalRequest("help", HOME)).output();
+
+        assertThat(terminalService.run(new TerminalRequest("--help", HOME)).output()).isEqualTo(help);
+        assertThat(terminalService.run(new TerminalRequest("-h", HOME)).output()).isEqualTo(help);
+    }
+
+    @Test
+    void commandHelpFlagShowsUsage() {
+        TerminalResponse viaFlag = terminalService.run(new TerminalRequest("ls --help", HOME));
+        TerminalResponse viaHelp = terminalService.run(new TerminalRequest("help ls", HOME));
+
+        assertThat(viaFlag.type()).isEqualTo("TEXT");
+        assertThat(viaFlag.output()).startsWith("Usage: ls [dir]");
+        assertThat(viaHelp.output()).isEqualTo(viaFlag.output());
+    }
+
+    @Test
+    void helpCoversFrontendOnlyCommands() {
+        assertThat(terminalService.run(new TerminalRequest("clear --help", HOME)).output()).startsWith("Usage: clear");
+        assertThat(terminalService.run(new TerminalRequest("help history", HOME)).output()).startsWith("Usage: history");
+    }
+
+    @Test
+    void helpForUnknownTopicFails() {
+        TerminalResponse response = terminalService.run(new TerminalRequest("help bogus", HOME));
+
+        assertThat(response.type()).isEqualTo("ERROR");
+        assertThat(response.output()).contains("no help topic for 'bogus'");
+    }
+
+    // --- new Linux-style commands -------------------------------------------
+
+    @Test
+    void lsIgnoresFlags() {
+        TerminalResponse response = terminalService.run(new TerminalRequest("ls -la", HOME));
+
+        assertThat(response.type()).isEqualTo("TEXT");
+        assertThat(response.output()).contains("about.txt");
+    }
+
+    @Test
+    void echoPrintsArgumentsAndStripsQuotes() {
+        assertThat(terminalService.run(new TerminalRequest("echo hello world", HOME)).output()).isEqualTo("hello world");
+        assertThat(terminalService.run(new TerminalRequest("echo \"hi there\"", HOME)).output()).isEqualTo("hi there");
+    }
+
+    @Test
+    void treeRendersNestedStructureWithCounts() {
+        TerminalResponse response = terminalService.run(new TerminalRequest("tree", HOME));
+
+        assertThat(response.type()).isEqualTo("TEXT");
+        assertThat(response.output())
+                .startsWith(".")
+                .contains("├── experience/")
+                .contains("│   └── ")
+                .contains("about.txt")
+                .containsPattern("\\d+ directories, \\d+ files$");
+    }
+
+    @Test
+    void treeOnMissingDirectoryFails() {
+        TerminalResponse response = terminalService.run(new TerminalRequest("tree nope", HOME));
+
+        assertThat(response.type()).isEqualTo("ERROR");
+        assertThat(response.output()).isEqualTo("tree: nope: No such directory");
+    }
+
+    @Test
+    void unameReportsRealRuntime() {
+        assertThat(terminalService.run(new TerminalRequest("uname", HOME)).output()).isEqualTo("PortfolioOS");
+        assertThat(terminalService.run(new TerminalRequest("uname -a", HOME)).output())
+                .contains("Java " + System.getProperty("java.version"))
+                .contains("Spring-Boot");
+    }
+
+    @Test
+    void dateAndUptimeProduceOutput() {
+        assertThat(terminalService.run(new TerminalRequest("date", HOME)).output()).contains("UTC");
+        assertThat(terminalService.run(new TerminalRequest("uptime", HOME)).output()).startsWith("up ");
     }
 }

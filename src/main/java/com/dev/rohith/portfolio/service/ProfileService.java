@@ -16,6 +16,7 @@ import java.util.Map;
 public class ProfileService {
 
     public static final String GITHUB_USERNAME = "RohithKarnati";
+    public static final String GITHUB_PROFILE_URL = "https://github.com/" + GITHUB_USERNAME;
 
     private static final String NAME = "Rohith Kumar";
     private static final String ROLE = "Senior Backend Engineer";
@@ -38,7 +39,11 @@ public class ProfileService {
         response.put("focus", FOCUS);
         response.put("location", LOCATION);
 
-        response.put("github", getGithubProfile());
+        GithubUser github = getGithubProfile();
+        response.put("github", github);
+        // Static fallback so GitHub links work even when the GitHub API is unavailable.
+        response.put("githubProfileUrl", github != null && github.getHtml_url() != null
+                ? github.getHtml_url() : GITHUB_PROFILE_URL);
         response.put("experience", getExperience());
         response.put("projects", getProjects());
         response.put("notes", getNotes());
@@ -83,7 +88,7 @@ public class ProfileService {
                 I'm Rohith Kumar, a Senior Backend Engineer with 5+ years of experience
                 building and scaling high-performance distributed systems — designing
                 microservices that handle 1,500+ RPS and support 500+ downstream clients
-                globally, with sub-150ms latency requirements.
+                across three regions at <150 ms average latency.
 
                 My focus is backend systems end-to-end: Java, Spring Boot, databases,
                 distributed systems, OAuth2, mTLS, observability and cloud-native
@@ -91,9 +96,9 @@ public class ProfileService {
                 production systems running under load.
 
                 I hold a B.E. in Electronics & Communication Engineering and I'm currently
-                a Senior Software Engineer working on Morgan Stanley's Datalink platform —
-                a microservices data-abstraction layer serving 500+ downstream users with
-                a sub-150ms SLA.""";
+                a Senior Backend Engineer working on Morgan Stanley's Datalink platform —
+                a microservices data-abstraction layer serving 500+ downstream clients at
+                <150 ms average latency and distributing 50M+ rows per day.""";
     }
 
     /** Employment / deployment history, sourced from resume. */
@@ -101,15 +106,14 @@ public class ProfileService {
         return List.of(
                 new ExperienceEntry(
                         "PRODUCTION",
-                        "Senior Software Engineer",
+                        "Senior Backend Engineer",
                         "Morgan Stanley — FTC via Wissen Technology, Bengaluru",
                         "Jan 2024 — Present",
                         List.of(
-                                "Designed a multi-layered microservices architecture serving 500+ downstream users across Tokyo, London and New York with a sub-150ms SLA.",
-                                "Re-engineered a blocking REST endpoint into a streaming BulkService handling 10,000+ identifiers per request, delivering a 300%+ throughput improvement.",
-                                "Extended OAuth2 authentication from client-credentials to Authorization Code Flow, enabling ~20k+ human users to securely query calendar and trading-hours data.",
-                                "Managed 200+ production Linux hosts (160GB RAM / 16 vCPU each) supporting 1,500+ RPS, alongside end-to-end CI/CD via Docker and Jenkins across three global regions.",
-                                "Shipped 20+ zero-rollback production releases supporting 50M+ daily data distributions with zero data-loss incidents.",
+                                "Designed a multi-layered microservices architecture serving 500+ downstream clients across three regions (Tokyo, London and New York), sustaining 1,500+ RPS at <150 ms average latency.",
+                                "Re-engineered a blocking REST endpoint into a streaming bulk service handling 10,000+ identifiers per request, delivering a 300%+ throughput improvement.",
+                                "Operated the production Linux fleet and end-to-end CI/CD with Docker and Jenkins across three regions.",
+                                "Shipped production releases for a platform distributing 50M+ rows per day.",
                                 "Built OpenTelemetry and Loki observability with Autosys health monitoring to detect unhealthy instances before customer impact."
                         ),
                         false
@@ -120,10 +124,12 @@ public class ProfileService {
                         "Cognizant Technology Solutions — Client: ING Bank, Hyderabad",
                         "Jul 2021 — Aug 2023",
                         List.of(
-                                "Built a Documentation workflow tab guiding users through Credit and Approval stages of loan applications.",
-                                "Developed RESTful CRUD endpoints for employee and customer records with Spring MVC and stored procedures.",
-                                "Applied SOLID principles and Java design patterns (Singleton, Factory, Builder) to improve maintainability.",
-                                "Participated in Agile/Scrum ceremonies, including a stint as Scrum Master for story refinement and planning."
+                                // TODO(Rohith): add the stack used and who used this tab / what it replaced or sped up.
+                                "Built a Documentation workflow tab guiding users through the Credit and Approval stages of loan applications.",
+                                // TODO(Rohith): add the database, request volume, or a concrete outcome (e.g. a manual process removed).
+                                "Developed RESTful CRUD endpoints for employee and customer records with Spring MVC and stored procedures, structured with SOLID principles and design patterns (Singleton, Factory, Builder).",
+                                // TODO(Rohith): add team size, sprint length, or a delivery outcome from your Scrum Master stint.
+                                "Served as Scrum Master for a stint, running story refinement and sprint planning in an Agile/Scrum team."
                         ),
                         false
                 ),
@@ -141,25 +147,25 @@ public class ProfileService {
     }
 
     public static final String PROJECT_CATEGORY_FEATURED = "Featured";
-    public static final String PROJECT_CATEGORY_FUNDAMENTALS = "LLD / Fundamentals";
+    public static final String PROJECT_CATEGORY_FUNDAMENTALS = "Practice / Fundamentals";
 
     /** Portfolio projects, sourced from resume + this repository itself. */
     public List<ProjectEntry> getProjects() {
         return List.of(
+                // TODO(Rohith): set the GitHub URL and flip placeholder to false once the repo is public.
+                // TODO(Rohith): add measured benchmark results (e.g. redirect p50/p99, RPS) to the approach
+                //               text once you have them. Don't publish numbers until they're measured.
                 new ProjectEntry(
-                        "Backend Portfolio Platform",
+                        "URL Shortener with Redis",
                         PROJECT_CATEGORY_FEATURED,
-                        "The backend behind this site — a Spring Boot service that renders a "
-                                + "server-side dashboard and exposes a small REST API.",
-                        "Wanted a personal site that reflects backend engineering work instead "
-                                + "of a templated frontend showcase.",
-                        "Server-rendered with Thymeleaf, GitHub profile data fetched via a "
-                                + "reactive WebClient and cached with Caffeine to avoid hitting "
-                                + "GitHub's rate limits on every page load. Clean controller / "
-                                + "service / DTO separation.",
-                        List.of("Java 21", "Spring Boot", "WebFlux", "Caffeine", "Thymeleaf", "Gradle"),
-                        "https://github.com/RohithKarnati/backend-portfolio",
-                        false
+                        "A URL shortening service with Redis-backed redirects. Work in progress.",
+                        "Redirects are read-heavy and latency-sensitive, so the lookup path should stay fast "
+                                + "as traffic grows.",
+                        "Spring Boot service using Redis for short-code lookups, with the full stack runnable "
+                                + "locally via Docker Compose. Design notes and benchmark results will be added here.",
+                        List.of("Java 21", "Spring Boot", "Redis", "Docker Compose"),
+                        null,
+                        true
                 ),
                 new ProjectEntry(
                         "Book My Show Clone",
@@ -194,22 +200,39 @@ public class ProfileService {
                         List.of("Java", "OOP"),
                         "https://github.com/RohithKarnati/Snake-And-Ladder",
                         false
+                ),
+                new ProjectEntry(
+                        "Backend Portfolio Platform",
+                        PROJECT_CATEGORY_FUNDAMENTALS,
+                        "The backend behind this site — a Spring Boot service that renders a "
+                                + "server-side dashboard and exposes a small REST API.",
+                        "Wanted a personal site that reflects backend engineering work instead "
+                                + "of a templated frontend showcase.",
+                        "Server-rendered with Thymeleaf, GitHub profile data fetched via a "
+                                + "reactive WebClient and cached with Caffeine to avoid hitting "
+                                + "GitHub's rate limits on every page load. Clean controller / "
+                                + "service / DTO separation.",
+                        List.of("Java 21", "Spring Boot", "WebFlux", "Caffeine", "Thymeleaf", "Gradle"),
+                        "https://github.com/RohithKarnati/backend-portfolio",
+                        false
                 )
         );
     }
 
-    /** Longer-form write-ups. DRAFT entries are titled but not yet written. */
+    /** Short write-ups. Status is PUBLISHED, or DRAFT for entries that are titled but not yet written. */
     public List<NoteEntry> getNotes() {
         return List.of(
                 new NoteEntry(
-                        "DRAFT",
-                        "Re-engineering a blocking REST endpoint into a streaming BulkService",
-                        "A synchronous, one-identifier-per-request endpoint became a throughput "
-                                + "ceiling as downstream demand grew. This walks through re-architecting "
-                                + "it into a streaming BulkService that batches 10,000+ identifiers per "
-                                + "request, the backpressure and memory tradeoffs that came with it, and "
-                                + "how it delivered a 300%+ throughput improvement without breaking "
-                                + "existing consumers. Full write-up coming soon."
+                        "PUBLISHED",
+                        "Engineering a blocking REST endpoint into a streaming bulk service",
+                        "The original endpoint took one identifier per request. As downstream demand grew, "
+                                + "it became a throughput ceiling. Load testing pinned the bottleneck on a "
+                                + "blocking RestTemplate call that buffered very large responses in full before "
+                                + "returning anything. I replaced it with a streaming bulk service that accepts "
+                                + "10,000+ identifiers per request and streams results back as they're produced, "
+                                + "rather than holding the whole payload in memory. The result was a 300%+ "
+                                + "throughput improvement. The lesson: for large payloads, how you move the data "
+                                + "matters as much as how fast you compute it."
                 )
         );
     }
@@ -219,20 +242,21 @@ public class ProfileService {
         return List.of(
                 new TechCategory("Backend", List.of("Java", "Spring Boot", "Spring MVC", "Microservices", "JPA / Hibernate")),
                 new TechCategory("APIs & Security", List.of("REST APIs", "OAuth2 / OIDC", "JWT", "mTLS")),
-                new TechCategory("Database", List.of("SingleStore", "MSSQL", "MongoDB", "Sybase", "MySQL")),
-                new TechCategory("DevOps", List.of("Docker", "Jenkins", "CI/CD", "Linux")),
+                new TechCategory("Messaging & Streaming", List.of("Kafka", "Kafka Streams", "GlobalKTable")),
+                new TechCategory("Data & Caching", List.of("SingleStore", "MSSQL", "MongoDB", "Sybase", "MySQL", "Redis")),
+                new TechCategory("Cloud & DevOps", List.of("Azure", "Docker", "Jenkins", "CI/CD", "Linux")),
                 new TechCategory("Observability", List.of("OpenTelemetry", "Loki", "Autosys")),
                 new TechCategory("Engineering", List.of("DSA", "Low-Level Design", "Design Patterns", "Multithreading", "Distributed Systems"))
         );
     }
 
-    /** Certifications, sourced from resume. */
+    /** Certifications, sourced from resume. Rendered as a single compact line on the dashboard. */
     public List<Map<String, String>> getCertifications() {
         return List.of(
-                Map.of("name", "Data Structures and Algorithms — Scaler", "url", "https://moonshot.scaler.com/s/sl/fDVWC5kDGe"),
-                Map.of("name", "Java — Scaler Academy", "url", "https://moonshot.scaler.com/s/sl/imcQfqYo1F"),
-                Map.of("name", "Databases and SQL — Scaler", "url", "https://moonshot.scaler.com/s/sl/zhjJkPHZCy"),
-                Map.of("name", "Introduction to Back-End Development — META", "url", "https://www.coursera.org/account/accomplishments/certificate/64U7TVP9DTU7")
+                Map.of("name", "DSA (Scaler)", "url", "https://moonshot.scaler.com/s/sl/fDVWC5kDGe"),
+                Map.of("name", "Java (Scaler)", "url", "https://moonshot.scaler.com/s/sl/imcQfqYo1F"),
+                Map.of("name", "Databases & SQL (Scaler)", "url", "https://moonshot.scaler.com/s/sl/zhjJkPHZCy"),
+                Map.of("name", "Back-End Development (Meta)", "url", "https://www.coursera.org/account/accomplishments/certificate/64U7TVP9DTU7")
         );
     }
 

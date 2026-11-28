@@ -40,6 +40,20 @@ public final class VirtualDirectory {
         return Optional.ofNullable(files.get(name));
     }
 
+    /** Subdirectories, sorted by name. */
+    public List<VirtualDirectory> subdirectories() {
+        List<VirtualDirectory> sorted = new ArrayList<>(directories.values());
+        sorted.sort((a, b) -> a.getName().compareTo(b.getName()));
+        return sorted;
+    }
+
+    /** File names, sorted. */
+    public List<String> fileNames() {
+        List<String> names = new ArrayList<>(files.keySet());
+        Collections.sort(names);
+        return names;
+    }
+
     /** Directory names first (suffixed with "/"), then file names, alphabetical within each group. */
     public List<String> listEntries() {
         List<String> dirNames = new ArrayList<>();

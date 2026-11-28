@@ -291,7 +291,7 @@
         <div class="timeline">
             <article class="timeline-entry" th:each="note : ${notes}">
                 <div class="entry-status"
-                     th:classappend="${note.status == 'PRODUCTION'} ? 'status-production' : (${note.status == 'DRAFT'} ? 'status-draft' : 'status-archived')">
+                     th:classappend="${note.status == 'PUBLISHED'} ? 'status-production' : (${note.status == 'DRAFT'} ? 'status-draft' : 'status-archived')">
                     [<span th:text="${note.status}">STATUS</span>]
                 </div>
 

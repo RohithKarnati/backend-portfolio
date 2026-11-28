@@ -2,8 +2,7 @@ package com.dev.rohith.portfolio.dto;
 
 /**
  * A single writing / notes entry.
- * {@code status} follows the same PRODUCTION / DRAFT / ARCHIVED convention as
- * {@link ExperienceEntry} — DRAFT marks a note that's titled but not yet written.
+ * {@code status} is PUBLISHED, DRAFT (titled but not yet written) or ARCHIVED.
  */
 public record NoteEntry(
         String status,

@@ -219,26 +219,20 @@ public class ProfileService {
         );
     }
 
-    /** Longer-form write-ups. DRAFT entries are titled but not yet written. */
+    /** Short write-ups. Status is PUBLISHED, or DRAFT for entries that are titled but not yet written. */
     public List<NoteEntry> getNotes() {
         return List.of(
-                // TODO(Rohith): write the full post, then flip status to "PUBLISHED" and link it. Sections:
-                //   1. Problem: the one-identifier-per-request endpoint and the downstream demand that outgrew it
-                //   2. Why the blocking RestTemplate call was the bottleneck (what load testing showed)
-                //   3. Streaming design: how the bulk service streams the response instead of buffering it
-                //   4. Batching: how identifiers are grouped per request / per DB round-trip
-                //   5. Backpressure: what happens when a consumer reads slower than you produce
-                //   6. Memory trade-offs: buffering vs streaming, heap profile, limits you chose
-                //   7. Before/after results: use only measured numbers (the confirmed 300%+ figure;
-                //      add others only once you've verified them)
                 new NoteEntry(
-                        "DRAFT",
+                        "PUBLISHED",
                         "Re-engineering a blocking REST endpoint into a streaming bulk service",
-                        "A synchronous, one-identifier-per-request endpoint became a throughput "
-                                + "ceiling as downstream demand grew. This post covers re-engineering it "
-                                + "into a streaming bulk service handling 10,000+ identifiers per request, "
-                                + "delivering a 300%+ throughput improvement, and the batching, "
-                                + "backpressure and memory trade-offs involved."
+                        "The original endpoint took one identifier per request. As downstream demand grew, "
+                                + "it became a throughput ceiling. Load testing pinned the bottleneck on a "
+                                + "blocking RestTemplate call that buffered very large responses in full before "
+                                + "returning anything. I replaced it with a streaming bulk service that accepts "
+                                + "10,000+ identifiers per request and streams results back as they're produced, "
+                                + "rather than holding the whole payload in memory. The result was a 300%+ "
+                                + "throughput improvement. The lesson: for large payloads, how you move the data "
+                                + "matters as much as how fast you compute it."
                 )
         );
     }

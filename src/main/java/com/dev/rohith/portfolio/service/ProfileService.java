@@ -111,7 +111,7 @@ public class ProfileService {
                         "Jan 2024 — Present",
                         List.of(
                                 "Designed a multi-layered microservices architecture serving 500+ downstream clients across three regions (Tokyo, London and New York), sustaining 1,500+ RPS at <150 ms average latency.",
-                                "Re-engineered a blocking REST endpoint into a streaming BulkService handling 10,000+ identifiers per request, delivering a 300%+ throughput improvement.",
+                                "Re-engineered a blocking REST endpoint into a streaming bulk service handling 10,000+ identifiers per request, delivering a 300%+ throughput improvement.",
                                 "Operated the production Linux fleet and end-to-end CI/CD with Docker and Jenkins across three regions.",
                                 "Shipped production releases for a platform distributing 50M+ rows per day.",
                                 "Built OpenTelemetry and Loki observability with Autosys health monitoring to detect unhealthy instances before customer impact."
@@ -225,7 +225,7 @@ public class ProfileService {
                 // TODO(Rohith): write the full post, then flip status to "PUBLISHED" and link it. Sections:
                 //   1. Problem: the one-identifier-per-request endpoint and the downstream demand that outgrew it
                 //   2. Why the blocking RestTemplate call was the bottleneck (what load testing showed)
-                //   3. Streaming design: how BulkService streams the response instead of buffering it
+                //   3. Streaming design: how the bulk service streams the response instead of buffering it
                 //   4. Batching: how identifiers are grouped per request / per DB round-trip
                 //   5. Backpressure: what happens when a consumer reads slower than you produce
                 //   6. Memory trade-offs: buffering vs streaming, heap profile, limits you chose
@@ -233,10 +233,10 @@ public class ProfileService {
                 //      add others only once you've verified them)
                 new NoteEntry(
                         "DRAFT",
-                        "Re-engineering a blocking REST endpoint into a streaming BulkService",
+                        "Re-engineering a blocking REST endpoint into a streaming bulk service",
                         "A synchronous, one-identifier-per-request endpoint became a throughput "
                                 + "ceiling as downstream demand grew. This post covers re-engineering it "
-                                + "into a streaming BulkService handling 10,000+ identifiers per request, "
+                                + "into a streaming bulk service handling 10,000+ identifiers per request, "
                                 + "delivering a 300%+ throughput improvement, and the batching, "
                                 + "backpressure and memory trade-offs involved."
                 )

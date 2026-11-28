@@ -4,9 +4,9 @@ import java.util.List;
 
 /**
  * A single portfolio project entry.
- * {@code category} groups related entries in the UI (e.g. "Featured" vs "LLD / Fundamentals").
- * When {@code placeholder} is true, the entry is template data meant to be
- * replaced with a real project in {@link com.dev.rohith.portfolio.service.ProfileService}.
+ * {@code category} groups related entries in the UI (e.g. "Featured" vs "Practice / Fundamentals").
+ * When {@code placeholder} is true, the project is a work in progress (no public repo yet);
+ * {@code githubUrl} may be null. Fill it in in {@link com.dev.rohith.portfolio.service.ProfileService}.
  */
 public record ProjectEntry(
         String name,

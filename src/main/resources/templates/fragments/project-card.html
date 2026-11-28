@@ -7,7 +7,7 @@
           th:classappend="${project.placeholder} ? 'is-placeholder' : ''">
     <div class="project-head">
         <h3 class="project-name" th:text="${project.name}">Project</h3>
-        <span th:if="${project.placeholder}" class="project-badge">PLACEHOLDER</span>
+        <span th:if="${project.placeholder}" class="project-badge">IN PROGRESS</span>
     </div>
 
     <p class="project-desc" th:text="${project.description}">Description</p>
@@ -27,9 +27,9 @@
         <li class="pill" th:each="tech : ${project.techStack}" th:text="${tech}">Tech</li>
     </ul>
 
-    <a th:if="${!project.placeholder}" class="project-link" th:href="${project.githubUrl}"
+    <a th:if="${!project.placeholder and project.githubUrl != null}" class="project-link" th:href="${project.githubUrl}"
        target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-    <span th:if="${project.placeholder}" class="project-link project-link-disabled">Repository link coming soon</span>
+    <span th:if="${project.placeholder or project.githubUrl == null}" class="project-link project-link-disabled">Repository link coming soon</span>
 </article>
 
 </body>

@@ -747,6 +747,10 @@ a {
     gap: 20px;
 }
 
+.subsection-title.subsection-title-first {
+    margin: 0 0 16px;
+}
+
 .subsection-header {
     margin: 44px 0 20px;
     padding-top: 8px;

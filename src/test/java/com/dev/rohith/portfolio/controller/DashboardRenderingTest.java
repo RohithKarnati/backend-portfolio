@@ -65,6 +65,20 @@ class DashboardRenderingTest {
     }
 
     @Test
+    void featuredProjectRendersAbovePracticeGroup() throws Exception {
+        String html = renderDashboard();
+
+        int featured = html.indexOf("URL Shortener with Redis");
+        int practiceHeading = html.indexOf("Practice / Fundamentals");
+        assertThat(featured).isPositive();
+        assertThat(practiceHeading).isGreaterThan(featured);
+        for (String practice : new String[]{"Book My Show Clone", "Parking Lot System", "Snake and Ladder",
+                "Backend Portfolio Platform"}) {
+            assertThat(html.indexOf(practice)).as(practice).isGreaterThan(practiceHeading);
+        }
+    }
+
+    @Test
     void githubSectionFallsBackToStaticProfileLinkWhenApiUnavailable() throws Exception {
         when(githubService.fetchGithubProfile(anyString())).thenReturn(null);
 

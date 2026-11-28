@@ -147,25 +147,25 @@ public class ProfileService {
     }
 
     public static final String PROJECT_CATEGORY_FEATURED = "Featured";
-    public static final String PROJECT_CATEGORY_FUNDAMENTALS = "LLD / Fundamentals";
+    public static final String PROJECT_CATEGORY_FUNDAMENTALS = "Practice / Fundamentals";
 
     /** Portfolio projects, sourced from resume + this repository itself. */
     public List<ProjectEntry> getProjects() {
         return List.of(
+                // TODO(Rohith): set the GitHub URL and flip placeholder to false once the repo is public.
+                // TODO(Rohith): add measured benchmark results (e.g. redirect p50/p99, RPS) to the approach
+                //               text once you have them. Don't publish numbers until they're measured.
                 new ProjectEntry(
-                        "Backend Portfolio Platform",
+                        "URL Shortener with Redis",
                         PROJECT_CATEGORY_FEATURED,
-                        "The backend behind this site — a Spring Boot service that renders a "
-                                + "server-side dashboard and exposes a small REST API.",
-                        "Wanted a personal site that reflects backend engineering work instead "
-                                + "of a templated frontend showcase.",
-                        "Server-rendered with Thymeleaf, GitHub profile data fetched via a "
-                                + "reactive WebClient and cached with Caffeine to avoid hitting "
-                                + "GitHub's rate limits on every page load. Clean controller / "
-                                + "service / DTO separation.",
-                        List.of("Java 21", "Spring Boot", "WebFlux", "Caffeine", "Thymeleaf", "Gradle"),
-                        "https://github.com/RohithKarnati/backend-portfolio",
-                        false
+                        "A URL shortening service with Redis-backed redirects. Work in progress.",
+                        "Redirects are read-heavy and latency-sensitive, so the lookup path should stay fast "
+                                + "as traffic grows.",
+                        "Spring Boot service using Redis for short-code lookups, with the full stack runnable "
+                                + "locally via Docker Compose. Design notes and benchmark results will be added here.",
+                        List.of("Java 21", "Spring Boot", "Redis", "Docker Compose"),
+                        null,
+                        true
                 ),
                 new ProjectEntry(
                         "Book My Show Clone",
@@ -199,6 +199,21 @@ public class ProfileService {
                                 + "with tests to catch rule-adherence bugs.",
                         List.of("Java", "OOP"),
                         "https://github.com/RohithKarnati/Snake-And-Ladder",
+                        false
+                ),
+                new ProjectEntry(
+                        "Backend Portfolio Platform",
+                        PROJECT_CATEGORY_FUNDAMENTALS,
+                        "The backend behind this site — a Spring Boot service that renders a "
+                                + "server-side dashboard and exposes a small REST API.",
+                        "Wanted a personal site that reflects backend engineering work instead "
+                                + "of a templated frontend showcase.",
+                        "Server-rendered with Thymeleaf, GitHub profile data fetched via a "
+                                + "reactive WebClient and cached with Caffeine to avoid hitting "
+                                + "GitHub's rate limits on every page load. Clean controller / "
+                                + "service / DTO separation.",
+                        List.of("Java 21", "Spring Boot", "WebFlux", "Caffeine", "Thymeleaf", "Gradle"),
+                        "https://github.com/RohithKarnati/backend-portfolio",
                         false
                 )
         );

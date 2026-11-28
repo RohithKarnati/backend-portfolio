@@ -164,7 +164,7 @@ public class TerminalContentService {
                 entry.description(),
                 entry.problem(),
                 entry.approach(),
-                entry.githubUrl()
+                entry.githubUrl() != null ? entry.githubUrl() : "Coming soon"
         );
     }
 

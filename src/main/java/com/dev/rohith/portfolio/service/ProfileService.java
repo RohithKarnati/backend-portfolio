@@ -222,15 +222,23 @@ public class ProfileService {
     /** Longer-form write-ups. DRAFT entries are titled but not yet written. */
     public List<NoteEntry> getNotes() {
         return List.of(
+                // TODO(Rohith): write the full post, then flip status to "PUBLISHED" and link it. Sections:
+                //   1. Problem: the one-identifier-per-request endpoint and the downstream demand that outgrew it
+                //   2. Why the blocking RestTemplate call was the bottleneck (what load testing showed)
+                //   3. Streaming design: how BulkService streams the response instead of buffering it
+                //   4. Batching: how identifiers are grouped per request / per DB round-trip
+                //   5. Backpressure: what happens when a consumer reads slower than you produce
+                //   6. Memory trade-offs: buffering vs streaming, heap profile, limits you chose
+                //   7. Before/after results: use only measured numbers (the confirmed 300%+ figure;
+                //      add others only once you've verified them)
                 new NoteEntry(
                         "DRAFT",
                         "Re-engineering a blocking REST endpoint into a streaming BulkService",
                         "A synchronous, one-identifier-per-request endpoint became a throughput "
-                                + "ceiling as downstream demand grew. This walks through re-architecting "
-                                + "it into a streaming BulkService that batches 10,000+ identifiers per "
-                                + "request, the backpressure and memory tradeoffs that came with it, and "
-                                + "how it delivered a 300%+ throughput improvement without breaking "
-                                + "existing consumers. Full write-up coming soon."
+                                + "ceiling as downstream demand grew. This post covers re-engineering it "
+                                + "into a streaming BulkService handling 10,000+ identifiers per request, "
+                                + "delivering a 300%+ throughput improvement, and the batching, "
+                                + "backpressure and memory trade-offs involved."
                 )
         );
     }

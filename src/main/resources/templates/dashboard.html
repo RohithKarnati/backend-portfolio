@@ -287,6 +287,7 @@
                         <h3 class="entry-role" th:text="${note.title}">Title</h3>
                     </div>
                     <p class="entry-summary" th:text="${note.summary}">Summary</p>
+                    <p th:if="${note.status == 'DRAFT'}" class="entry-draft-note">Draft: full write-up in progress.</p>
                 </div>
             </article>
         </div>

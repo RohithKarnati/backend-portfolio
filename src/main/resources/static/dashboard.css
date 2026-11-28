@@ -529,6 +529,13 @@ a {
     color: var(--text-secondary);
 }
 
+.entry-draft-note {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--orange);
+}
+
 /* ============================================================
    ENGINEERING HIGHLIGHTS
    ============================================================ */

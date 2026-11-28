@@ -96,7 +96,7 @@ public class ProfileService {
                 production systems running under load.
 
                 I hold a B.E. in Electronics & Communication Engineering and I'm currently
-                a Senior Software Engineer working on Morgan Stanley's Datalink platform —
+                a Senior Backend Engineer working on Morgan Stanley's Datalink platform —
                 a microservices data-abstraction layer serving 500+ downstream users with
                 a sub-150ms SLA.""";
     }
@@ -106,7 +106,7 @@ public class ProfileService {
         return List.of(
                 new ExperienceEntry(
                         "PRODUCTION",
-                        "Senior Software Engineer",
+                        "Senior Backend Engineer",
                         "Morgan Stanley — FTC via Wissen Technology, Bengaluru",
                         "Jan 2024 — Present",
                         List.of(
@@ -224,20 +224,21 @@ public class ProfileService {
         return List.of(
                 new TechCategory("Backend", List.of("Java", "Spring Boot", "Spring MVC", "Microservices", "JPA / Hibernate")),
                 new TechCategory("APIs & Security", List.of("REST APIs", "OAuth2 / OIDC", "JWT", "mTLS")),
-                new TechCategory("Database", List.of("SingleStore", "MSSQL", "MongoDB", "Sybase", "MySQL")),
-                new TechCategory("DevOps", List.of("Docker", "Jenkins", "CI/CD", "Linux")),
+                new TechCategory("Messaging & Streaming", List.of("Kafka", "Kafka Streams", "GlobalKTable")),
+                new TechCategory("Data & Caching", List.of("SingleStore", "MSSQL", "MongoDB", "Sybase", "MySQL", "Redis")),
+                new TechCategory("Cloud & DevOps", List.of("Azure", "Docker", "Jenkins", "CI/CD", "Linux")),
                 new TechCategory("Observability", List.of("OpenTelemetry", "Loki", "Autosys")),
                 new TechCategory("Engineering", List.of("DSA", "Low-Level Design", "Design Patterns", "Multithreading", "Distributed Systems"))
         );
     }
 
-    /** Certifications, sourced from resume. */
+    /** Certifications, sourced from resume. Rendered as a single compact line on the dashboard. */
     public List<Map<String, String>> getCertifications() {
         return List.of(
-                Map.of("name", "Data Structures and Algorithms — Scaler", "url", "https://moonshot.scaler.com/s/sl/fDVWC5kDGe"),
-                Map.of("name", "Java — Scaler Academy", "url", "https://moonshot.scaler.com/s/sl/imcQfqYo1F"),
-                Map.of("name", "Databases and SQL — Scaler", "url", "https://moonshot.scaler.com/s/sl/zhjJkPHZCy"),
-                Map.of("name", "Introduction to Back-End Development — META", "url", "https://www.coursera.org/account/accomplishments/certificate/64U7TVP9DTU7")
+                Map.of("name", "DSA (Scaler)", "url", "https://moonshot.scaler.com/s/sl/fDVWC5kDGe"),
+                Map.of("name", "Java (Scaler)", "url", "https://moonshot.scaler.com/s/sl/imcQfqYo1F"),
+                Map.of("name", "Databases & SQL (Scaler)", "url", "https://moonshot.scaler.com/s/sl/zhjJkPHZCy"),
+                Map.of("name", "Back-End Development (Meta)", "url", "https://www.coursera.org/account/accomplishments/certificate/64U7TVP9DTU7")
         );
     }
 

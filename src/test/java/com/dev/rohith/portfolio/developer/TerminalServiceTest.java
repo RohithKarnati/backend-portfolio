@@ -126,7 +126,7 @@ class TerminalServiceTest {
 
         assertThat(response.type()).isEqualTo("TEXT");
         assertThat(response.output()).contains("backend.txt");
-        assertThat(response.output().lines().count()).isEqualTo(6); // one file per tech category
+        assertThat(response.output().lines().count()).isEqualTo(7); // one file per tech category
     }
 
     @Test
@@ -179,7 +179,7 @@ class TerminalServiceTest {
     @Test
     void catFileInSubdirectoryUsingRelativePath() {
         TerminalResponse response = terminalService.run(
-                new TerminalRequest("cat experience/senior-software-engineer.txt", HOME));
+                new TerminalRequest("cat experience/senior-backend-engineer.txt", HOME));
 
         assertThat(response.type()).isEqualTo("TEXT");
         assertThat(response.output()).contains("Morgan Stanley").contains("[PRODUCTION]");

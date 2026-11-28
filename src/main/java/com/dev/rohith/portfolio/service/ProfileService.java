@@ -88,7 +88,7 @@ public class ProfileService {
                 I'm Rohith Kumar, a Senior Backend Engineer with 5+ years of experience
                 building and scaling high-performance distributed systems — designing
                 microservices that handle 1,500+ RPS and support 500+ downstream clients
-                globally, with sub-150ms latency requirements.
+                across three regions at <150 ms average latency.
 
                 My focus is backend systems end-to-end: Java, Spring Boot, databases,
                 distributed systems, OAuth2, mTLS, observability and cloud-native
@@ -97,8 +97,8 @@ public class ProfileService {
 
                 I hold a B.E. in Electronics & Communication Engineering and I'm currently
                 a Senior Backend Engineer working on Morgan Stanley's Datalink platform —
-                a microservices data-abstraction layer serving 500+ downstream users with
-                a sub-150ms SLA.""";
+                a microservices data-abstraction layer serving 500+ downstream clients at
+                <150 ms average latency and distributing 50M+ rows per day.""";
     }
 
     /** Employment / deployment history, sourced from resume. */
@@ -110,11 +110,10 @@ public class ProfileService {
                         "Morgan Stanley — FTC via Wissen Technology, Bengaluru",
                         "Jan 2024 — Present",
                         List.of(
-                                "Designed a multi-layered microservices architecture serving 500+ downstream users across Tokyo, London and New York with a sub-150ms SLA.",
+                                "Designed a multi-layered microservices architecture serving 500+ downstream clients across three regions (Tokyo, London and New York), sustaining 1,500+ RPS at <150 ms average latency.",
                                 "Re-engineered a blocking REST endpoint into a streaming BulkService handling 10,000+ identifiers per request, delivering a 300%+ throughput improvement.",
-                                "Extended OAuth2 authentication from client-credentials to Authorization Code Flow, enabling ~20k+ human users to securely query calendar and trading-hours data.",
-                                "Managed 200+ production Linux hosts (160GB RAM / 16 vCPU each) supporting 1,500+ RPS, alongside end-to-end CI/CD via Docker and Jenkins across three global regions.",
-                                "Shipped 20+ zero-rollback production releases supporting 50M+ daily data distributions with zero data-loss incidents.",
+                                "Operated the production Linux fleet and end-to-end CI/CD with Docker and Jenkins across three regions.",
+                                "Shipped production releases for a platform distributing 50M+ rows per day.",
                                 "Built OpenTelemetry and Loki observability with Autosys health monitoring to detect unhealthy instances before customer impact."
                         ),
                         false
@@ -125,10 +124,12 @@ public class ProfileService {
                         "Cognizant Technology Solutions — Client: ING Bank, Hyderabad",
                         "Jul 2021 — Aug 2023",
                         List.of(
-                                "Built a Documentation workflow tab guiding users through Credit and Approval stages of loan applications.",
-                                "Developed RESTful CRUD endpoints for employee and customer records with Spring MVC and stored procedures.",
-                                "Applied SOLID principles and Java design patterns (Singleton, Factory, Builder) to improve maintainability.",
-                                "Participated in Agile/Scrum ceremonies, including a stint as Scrum Master for story refinement and planning."
+                                // TODO(Rohith): add the stack used and who used this tab / what it replaced or sped up.
+                                "Built a Documentation workflow tab guiding users through the Credit and Approval stages of loan applications.",
+                                // TODO(Rohith): add the database, request volume, or a concrete outcome (e.g. a manual process removed).
+                                "Developed RESTful CRUD endpoints for employee and customer records with Spring MVC and stored procedures, structured with SOLID principles and design patterns (Singleton, Factory, Builder).",
+                                // TODO(Rohith): add team size, sprint length, or a delivery outcome from your Scrum Master stint.
+                                "Served as Scrum Master for a stint, running story refinement and sprint planning in an Agile/Scrum team."
                         ),
                         false
                 ),

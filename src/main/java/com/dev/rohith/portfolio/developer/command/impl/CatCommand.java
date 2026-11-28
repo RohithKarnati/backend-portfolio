@@ -24,6 +24,11 @@ public class CatCommand implements TerminalCommand {
     }
 
     @Override
+    public String usage() {
+        return "cat <file>";
+    }
+
+    @Override
     public String description() {
         return "Read a file";
     }

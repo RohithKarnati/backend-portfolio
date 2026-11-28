@@ -224,7 +224,7 @@ public class ProfileService {
         return List.of(
                 new NoteEntry(
                         "PUBLISHED",
-                        "Re-engineering a blocking REST endpoint into a streaming bulk service",
+                        "Engineering a blocking REST endpoint into a streaming bulk service",
                         "The original endpoint took one identifier per request. As downstream demand grew, "
                                 + "it became a throughput ceiling. Load testing pinned the bottleneck on a "
                                 + "blocking RestTemplate call that buffered very large responses in full before "

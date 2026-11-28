@@ -23,6 +23,12 @@ public class CommandRegistry {
             byName.put(command.name().toLowerCase(), command);
         }
         this.commandsByName = byName;
+
+        for (TerminalCommand command : commands) {
+            if (command instanceof RegistryAware aware) {
+                aware.setRegistry(this);
+            }
+        }
     }
 
     public Optional<TerminalCommand> find(String name) {

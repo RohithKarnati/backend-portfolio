@@ -21,6 +21,11 @@ public class ChangeDirectoryCommand implements TerminalCommand {
     }
 
     @Override
+    public String usage() {
+        return "cd <dir>   (supports .., ~ and absolute paths)";
+    }
+
+    @Override
     public String description() {
         return "Change the current virtual directory";
     }

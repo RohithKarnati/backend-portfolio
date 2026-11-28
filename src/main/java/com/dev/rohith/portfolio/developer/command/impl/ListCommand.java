@@ -24,13 +24,22 @@ public class ListCommand implements TerminalCommand {
     }
 
     @Override
+    public String usage() {
+        return "ls [dir]";
+    }
+
+    @Override
     public String description() {
         return "List directory contents";
     }
 
     @Override
     public CommandOutput execute(CommandContext context) {
-        String argument = context.firstArgument();
+        // Flags such as -l / -la are accepted and ignored; the first non-flag argument is the target.
+        String argument = context.arguments().stream()
+                .filter(a -> !a.startsWith("-"))
+                .findFirst()
+                .orElse(null);
         String targetPath = argument == null
                 ? context.currentPath()
                 : fileSystem.normalize(context.currentPath(), argument);

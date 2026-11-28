@@ -16,6 +16,7 @@ import java.util.Map;
 public class ProfileService {
 
     public static final String GITHUB_USERNAME = "RohithKarnati";
+    public static final String GITHUB_PROFILE_URL = "https://github.com/" + GITHUB_USERNAME;
 
     private static final String NAME = "Rohith Kumar";
     private static final String ROLE = "Senior Backend Engineer";
@@ -38,7 +39,11 @@ public class ProfileService {
         response.put("focus", FOCUS);
         response.put("location", LOCATION);
 
-        response.put("github", getGithubProfile());
+        GithubUser github = getGithubProfile();
+        response.put("github", github);
+        // Static fallback so GitHub links work even when the GitHub API is unavailable.
+        response.put("githubProfileUrl", github != null && github.getHtml_url() != null
+                ? github.getHtml_url() : GITHUB_PROFILE_URL);
         response.put("experience", getExperience());
         response.put("projects", getProjects());
         response.put("notes", getNotes());

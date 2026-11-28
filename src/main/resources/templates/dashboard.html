@@ -186,9 +186,9 @@
         <div class="stack-grid">
             <div class="stack-card" th:each="category : ${techStack}">
                 <h3 th:text="${category.name}">Category</h3>
-                <div class="stack-pills">
-                    <span class="pill" th:each="item : ${category.items}" th:text="${item}">Item</span>
-                </div>
+                <ul class="stack-pills" role="list">
+                    <li class="pill" th:each="item : ${category.items}" th:text="${item}">Item</li>
+                </ul>
             </div>
         </div>
 
@@ -237,8 +237,11 @@
             </div>
         </div>
 
-        <div th:if="${github == null}" class="github-card github-card-unavailable">
-            <p>GitHub data unavailable</p>
+        <!--/* GitHub API unreachable and nothing cached yet: show a static profile link instead of an error. */-->
+        <div th:if="${github == null}" class="github-card github-card-fallback">
+            <p>Code, practice projects and this site's source are on GitHub.</p>
+            <a class="btn btn-secondary" th:href="${githubProfileUrl}"
+               href="https://github.com/RohithKarnati" target="_blank" rel="noopener noreferrer">View my GitHub profile ↗</a>
         </div>
     </section>
 
@@ -299,15 +302,15 @@
             <h2 class="section-title">Interests</h2>
         </div>
 
-        <div class="interests-row">
-            <span class="interest-chip">Linux</span>
-            <span class="interest-chip">Backend Architecture</span>
-            <span class="interest-chip">Problem Solving</span>
-            <span class="interest-chip">Mathematics</span>
-            <span class="interest-chip">System Performance</span>
-            <span class="interest-chip">Query Optimization</span>
-            <span class="interest-chip">Learning New Technologies</span>
-        </div>
+        <ul class="interests-row" role="list">
+            <li class="interest-chip">Linux</li>
+            <li class="interest-chip">Backend Architecture</li>
+            <li class="interest-chip">Problem Solving</li>
+            <li class="interest-chip">Mathematics</li>
+            <li class="interest-chip">System Performance</li>
+            <li class="interest-chip">Query Optimization</li>
+            <li class="interest-chip">Learning New Technologies</li>
+        </ul>
 
         <div class="achievements">
             <span class="achievements-label">Achievements</span>
@@ -335,7 +338,7 @@
 
             <div class="contact-actions">
                 <a class="contact-btn" href="mailto:rohithkumar0902@gmail.com">Email</a>
-                <a class="contact-btn" th:href="${github != null} ? ${github.html_url} : 'https://github.com/RohithKarnati'"
+                <a class="contact-btn" th:href="${githubProfileUrl}"
                    target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="contact-btn" href="https://www.linkedin.com/in/rohithkarnati"
                    target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -355,7 +358,7 @@
         </div>
 
         <div class="footer-links">
-            <a th:href="${github != null} ? ${github.html_url} : 'https://github.com/RohithKarnati'"
+            <a th:href="${githubProfileUrl}"
                target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/rohithkarnati" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:rohithkumar0902@gmail.com">Email</a>

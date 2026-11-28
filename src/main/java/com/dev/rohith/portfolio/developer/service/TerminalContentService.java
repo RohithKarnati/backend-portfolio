@@ -60,7 +60,7 @@ public class TerminalContentService {
                 %s""".formatted(
                 profileService.getEmail(),
                 profileService.getLinkedinUrl(),
-                "https://github.com/" + ProfileService.GITHUB_USERNAME
+                ProfileService.GITHUB_PROFILE_URL
         );
     }
 

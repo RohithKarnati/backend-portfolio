@@ -23,9 +23,9 @@
         </div>
     </div>
 
-    <div class="stack-pills">
-        <span class="pill" th:each="tech : ${project.techStack}" th:text="${tech}">Tech</span>
-    </div>
+    <ul class="stack-pills" role="list" aria-label="Tech stack">
+        <li class="pill" th:each="tech : ${project.techStack}" th:text="${tech}">Tech</li>
+    </ul>
 
     <a th:if="${!project.placeholder}" class="project-link" th:href="${project.githubUrl}"
        target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>

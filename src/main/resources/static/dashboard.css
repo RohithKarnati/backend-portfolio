@@ -597,6 +597,9 @@ a {
 }
 
 .stack-pills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -657,11 +660,13 @@ a {
     gap: 28px;
 }
 
-.github-card-unavailable {
-    justify-content: center;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: 14px;
+.github-card-fallback {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.github-card-fallback p {
+    margin: 0;
 }
 
 .github-profile {
@@ -850,6 +855,9 @@ a {
    ============================================================ */
 
 .interests-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;

@@ -3,7 +3,7 @@
     --term-surface: #0e1014;
     --term-border: rgba(255, 255, 255, 0.1);
     --term-text: #d8dce3;
-    --term-muted: #6b7280;
+    --term-muted: #858d9b; /* >= 5.3:1 on the terminal surface (WCAG AA) */
     --term-accent: #a3e635;
     --term-error: #fb7185;
     --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -11,6 +11,18 @@
 
 * {
     box-sizing: border-box;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 body.terminal-bg {

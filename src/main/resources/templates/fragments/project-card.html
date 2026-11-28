@@ -6,7 +6,7 @@
 <article th:fragment="projectCard(project)" class="project-card"
           th:classappend="${project.placeholder} ? 'is-placeholder' : ''">
     <div class="project-head">
-        <h3 class="project-name" th:text="${project.name}">Project</h3>
+        <h4 class="project-name" th:text="${project.name}">Project</h4>
         <span th:if="${project.placeholder}" class="project-badge">IN PROGRESS</span>
     </div>
 

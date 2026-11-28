@@ -4,15 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rohith Kumar | Backend Engineer</title>
+    <title>Rohith Kumar | Senior Backend Engineer (Java / Spring Boot)</title>
     <meta name="description"
-          content="Rohith Kumar — Backend Engineer specializing in Java, Spring Boot, Microservices and DevOps automation.">
+          content="Rohith Kumar, Senior Backend Engineer (Java / Spring Boot). Builds and scales microservices: 1,500+ RPS, 500+ downstream clients, &lt;150 ms average latency, across three regions.">
+    <link rel="canonical" href="https://rohithkarnati.com/">
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rohith Kumar">
+    <meta property="og:url" content="https://rohithkarnati.com/">
+    <meta property="og:title" content="Rohith Kumar | Senior Backend Engineer (Java / Spring Boot)">
+    <meta property="og:description"
+          content="Rohith Kumar, Senior Backend Engineer (Java / Spring Boot). Builds and scales microservices: 1,500+ RPS, 500+ downstream clients, &lt;150 ms average latency, across three regions.">
+    <meta property="og:image" content="https://rohithkarnati.com/images/favicon.png">
+    <meta name="twitter:card" content="summary">
 
     <th:block th:replace="~{fragments/head :: favicon}"></th:block>
     <link rel="stylesheet" th:href="@{/dashboard.css}">
 </head>
 
 <body class="dashboard-bg">
+
+<a class="skip-link" href="#top">Skip to content</a>
 
 <div id="mouseGlow" class="mouse-glow" aria-hidden="true"></div>
 
@@ -206,7 +219,7 @@
 
         <div th:if="${github != null}" class="github-card">
             <div class="github-profile">
-                <img th:if="${github.avatar_url}" th:src="${github.avatar_url}"
+                <img th:if="${github.avatar_url}" th:src="${github.avatar_url}" width="56" height="56" loading="lazy"
                      th:alt="'GitHub avatar for ' + ${github.login}" class="github-avatar">
                 <div>
                     <div class="github-username" th:text="'@' + ${github.login}">@username</div>

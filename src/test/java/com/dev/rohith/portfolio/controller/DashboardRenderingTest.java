@@ -52,7 +52,10 @@ class DashboardRenderingTest {
                 .contains("<title>")
                 .contains("name=\"viewport\"")
                 .contains("name=\"description\"")
-                .contains("name=\"theme-color\"");
+                .contains("name=\"theme-color\"")
+                .contains("<title>Rohith Kumar | Senior Backend Engineer (Java / Spring Boot)</title>")
+                .contains("property=\"og:title\"")
+                .contains("property=\"og:description\"");
     }
 
     @Test

@@ -49,7 +49,7 @@ public class VirtualFileSystem {
 
         VirtualDirectory resume = new VirtualDirectory("resume");
         resume.addFile(new VirtualFile("rohith-kumar-resume.pdf",
-                "Binary file (application/pdf) — use the 'resume' command or download /resume.pdf"));
+                "Binary file (application/pdf) — use the 'resume' command or download /Karnati_Rohith_Resume.pdf"));
         rohith.addDirectory(resume);
 
         VirtualDirectory home = new VirtualDirectory("home");

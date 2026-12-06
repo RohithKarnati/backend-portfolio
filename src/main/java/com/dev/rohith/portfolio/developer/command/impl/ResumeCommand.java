@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class ResumeCommand implements TerminalCommand {
 
-    private static final String RESUME_PATH = "static/resume.pdf";
+    private static final String RESUME_PATH = "static/Karnati_Rohith_Resume.pdf";
 
     @Override
     public String name() {
@@ -26,7 +26,7 @@ public class ResumeCommand implements TerminalCommand {
         boolean available = new ClassPathResource(RESUME_PATH).exists();
 
         String output = available
-                ? "RESUME\n======\n\nResume available.\nDownload: /resume.pdf"
+                ? "RESUME\n======\n\nResume available.\nDownload: /Karnati_Rohith_Resume.pdf"
                 : "RESUME\n======\n\nResume not uploaded yet — check back soon.";
 
         return CommandOutput.ok(output, context.currentPath());

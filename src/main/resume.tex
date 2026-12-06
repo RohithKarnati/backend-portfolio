@@ -1,0 +1,497 @@
+%-------------------------
+% Resume, a LaTeX resume template for developers
+% Author : Nanu Panchamurthy
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%-------------------------
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{verbatim}
+\usepackage{titlesec}
+\usepackage{color}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{latexsym}
+\usepackage{marvosym}
+\usepackage[empty]{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[normalem]{ulem}
+\usepackage[english]{babel}
+
+\input glyphtounicode
+\pdfgentounicode=1
+
+%----------FONT OPTIONS-------------------
+\usepackage[default]{sourcesanspro}
+\urlstyle{same}
+%-----------------------------------------
+
+%----------MARGIN OPTIONS-----------------
+\pagestyle{fancy}
+\fancyhf{}
+
+\renewcommand{\headrulewidth}{0in}
+\renewcommand{\footrulewidth}{0in}
+
+\setlength{\tabcolsep}{0in}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\topmargin}{-0.5in}
+
+\addtolength{\textwidth}{1.0in}
+\addtolength{\textheight}{1.0in}
+
+\raggedbottom{}
+\raggedright{}
+%------------------------------------------
+
+%--------SECTIONING COMMANDS--------------
+\titleformat{\section}
+  {\scshape\large}{}
+    {0em}{\color{blue}}[\color{black}\titlerule\vspace{0pt}]
+%-------------------------------------
+
+%--------REDEFINITIONS----------------
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\ULdepth}{2pt}
+%-------------------------------------
+
+%----------CUSTOM COMMANDS--------------
+
+% resumeItem renders a bullet point
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+% commands to start and end itemization of resumeItem
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[rightmargin=0.11in]
+}
+
+\newcommand{\resumeItemListEnd}{
+  \end{itemize}
+}
+
+% resumeSectionType renders a bolded type
+\newcommand{\resumeSectionType}[3]{
+  \item
+  \begin{tabular*}{0.96\textwidth}[t]{
+    p{0.15\linewidth}p{0.02\linewidth}p{0.81\linewidth}
+  }
+    \textbf{#1} & #2 & #3
+  \end{tabular*}\vspace{-2pt}
+}
+
+% resumeTrioHeading renders three elements
+\newcommand{\resumeTrioHeading}[3]{
+  \item\small{
+    \begin{tabular*}{0.96\textwidth}[t]{
+      l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r
+    }
+      \textbf{#1} & \textit{#2} & #3
+    \end{tabular*}
+  }
+}
+
+% resumeQuadHeading renders four elements
+\newcommand{\resumeQuadHeading}[4]{
+  \item
+  \begin{tabular*}{0.96\textwidth}[t]{
+    l@{\extracolsep{\fill}}r
+  }
+    \textbf{#1} & #2 \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}
+}
+
+% resumeQuadHeadingChild renders second row
+\newcommand{\resumeQuadHeadingChild}[2]{
+  \item
+  \begin{tabular*}{0.96\textwidth}[t]{
+    l@{\extracolsep{\fill}}r
+  }
+    \textbf{\small#1} & {\small#2} \\
+  \end{tabular*}
+}
+
+% commands to start and end resume heading list
+\newcommand{\resumeHeadingListStart}{
+  \begin{itemize}[leftmargin=0.15in, label={}]
+}
+
+\newcommand{\resumeHeadingListEnd}{
+  \end{itemize}
+}
+%-------------------------------------------
+
+%__________________RESUME____________________
+\begin{document}
+
+%-----------CONTACT DETAILS------------------
+
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Huge Rohith Kumar Karnati \vspace{2pt}} & \\
+
+\href{https://www.linkedin.com/in/rohithkarnati}
+  {\uline{Portfolio}} $|$
+  \href{https://www.linkedin.com/in/rohithkarnati}
+  {\uline{LinkedIn}} $|$
+  \href{https://leetcode.com/rohithKarnati/}
+  {\uline{Leetcode}} &
+
+  Email:
+  \href{mailto:rohithkumar0902@gmail.com}
+  {\uline{rohithkumar0902@gmail.com}} $|$
+
+  Mobile: 9398796475 \\
+
+\end{tabular*}
+
+%--------------------------------------------
+
+%-----------SUMMARY--------------------------
+
+\section{Software Development Engineering}
+
+\small{
+Senior Backend Engineer with 5+ years of experience building and scaling high-performance distributed systems. Designed \textbf{microservices handling 1,500+ RPS} and supporting 500+ downstream clients globally, with \textbf{sub-150ms} latency requirements. Deep expertise in Java, Spring Boot, databases, distributed systems, OAuth2, mTLS, observability, and cloud-native engineering. Proven ability to own production systems end-to-end, improve performance and reliability, and deliver zero-rollback releases at scale.
+}
+
+%--------------------------------------------
+
+%%-----------EXPERIENCE-----------------------
+\section{Experience}
+
+\resumeHeadingListStart{}
+
+  %----------- MORGAN STANLEY -----------------
+  \resumeQuadHeading
+    {Senior Software Engineer}{Jan 2024 -- Present}
+    {FTC at Morgan Stanley (via Wissen Technology)}{Bengaluru, India}
+
+  \resumeItemListStart{}
+
+    \resumeItem{
+      Working on \textbf{Datalink}, a mission-critical microservices-based data abstraction layer for the Strategic Reference Data (SRD) department, serving \textbf{500+ downstream users} across Tokyo, London, and New York with a \textbf{<150ms SLA}.
+    }
+
+    \resumeItem{
+      Designed and implemented a multi-layered microservices architecture comprising \textbf{Mainsvc, Datasvc, Bulksvc, AuthService, Gatewaysvc} with JWT-based authentication and OAuth2/OIDC protection. MainService manages authentication and authorization a \textbf{user entitlements }, while DataService manages database connections with dynamic scaling based on market demand.
+    }
+
+    \resumeItem{
+      Identified performance bottlenecks during load testing caused by blocking RestTemplate for huge response and engineered \textbf{BulkService} with streaming responses capable of processing \textbf{10,000+ identifiers per request}, achieving \textbf{300\%+ throughput improvement}.
+    }
+
+    \resumeItem{
+      Implemented \textbf{AuthService} to extend OAuth2 authentication from system-to-system client credentials flow to support human users through the \textbf{Authorization Code Flow}, enabling human users to query calendar and trading hours data securely for a scale of around 20k+ users.
+    }
+
+    \resumeItem{
+      Built REST APIs supporting \textbf{exact-match, cross-reference, and criteria-based queries}, routing requests to respoective data sources including \textbf{SingleStore, MSSQL, MongoDB, and Sybase}.
+    }
+
+    \resumeItem{
+      Containerized the application stack using \textbf{Docker on Linux} and deployed services across \textbf{three global regions} with GTM and load balancing. Implemented dynamic scaling using the \textbf{Treadmill framework} based on real-time regional demand.
+    }
+
+    \resumeItem{
+      Managed \textbf{200+ production Linux boxes} with 160GB RAM and 16 vCPU each, handling infrastructure configuration, resource allocation, monitoring, capacity planning, and performance optimization to support \textbf{1,500+ RPS}.
+    }
+
+    \resumeItem{
+      Owned end-to-end \textbf{CI/CD and DevOps} responsibilities including Docker image creation, internal registry management, Jenkins deployment automation, infrastructure provisioning, testing, and production rollouts across environments.
+    }
+
+    \resumeItem{
+      Developed \textbf{decisionService} for automated functional and performance testing and implemented \textbf{OpenTelemetry and Loki} observability with Autosys health monitoring to proactively detect unhealthy instances and performance degradation; enabled rapid alerting and removal from rotation, eliminating potential outages before customer impact.
+    }
+
+    \resumeItem{
+      Engineered a secure cloud reach-back solution using a \textbf{Gateway Service} with \textbf{mTLS} and cloud identity-provider OAuth2 integration to overcome firewall restrictions while maintaining portability and security with a dedicated gatewayservice.
+    }
+
+    \resumeItem{
+      Performed \textbf{Deco of cloud routing application }identified that maintaining Azure Spring App solely as a routing proxy (client cloud → our cloud → on-premises) was operationally complex and costly proposed and successfully implemented architectural \textbf{redesign} by migrating reach-back connectivity logic directly to client-side application, eliminating redundant cloud infrastructure while maintaining seamless on-premises data access.
+    }
+
+    \resumeItem{
+      Executed \textbf{20+ production deployments with zero rollbacks} through structured testing gates, approval workflows, and Jenkins-based automation while supporting \textbf{50M+ daily data distributions} with zero data-loss incidents.
+    }
+
+    \resumeItem{
+      Established an \textbf{F2B (Front to Back) QA environment} to isolate testing from production and eliminate the impact of QA deployments on active users.
+    }
+
+    \resumeItem{
+      Led Linux infrastructure provisioning, Autosys job automation, log aggregation, alerting, and production on-call support, performing root-cause analysis and implementing systemic improvements for reliability and planning capacity
+    }
+
+    \resumeItem{
+      Maintained legacy application portfolio (DL3, DL3i) supporting existing clients; managed user issues, coordinated bug fixes, and planned controlled deployments to ensure backward compatibility
+    }
+
+    \resumeItem{
+      Leveraged modern AI engineering tools including \textbf{Claude, GPT, Codex, and AMP} for code generation, architectural design, documentation, troubleshooting, and performance optimization.
+    }
+
+  \resumeItemListEnd{}
+
+  %----------- COGNIZANT ----------------------
+  \resumeQuadHeading
+    {Programmer Analyst}{July 2021 -- Aug 2023}
+    {Cognizant Technology Solutions}{Hyderabad, India}
+
+  \resumeItemListStart{}
+
+    \resumeItem{
+      Worked with \textbf{ING Bank}, a Dutch multinational banking organization providing financial services to clients.
+    }
+
+    \resumeItem{
+      Assisted in developing and maintaining a dedicated ``Documentation'' tab within an application, enabling users to progress through Credit and Approval workflows before reaching the documentation phase for loan applications.
+    }
+
+    \resumeItem{
+      Developed RESTful endpoints for basic \textbf{CRUD operations} for employee and customer records using Spring MVC and stored procedures.
+    }
+
+    \resumeItem{
+      Applied \textbf{SOLID principles} to ensure robustness, scalability, and maintainability in software design and development.
+    }
+
+    \resumeItem{
+      Utilized \textbf{Low-Level Design} and Java design patterns including Singleton, Factory, and Builder to address recurring design problems and improve code readability.
+    }
+
+    \resumeItem{
+      Participated in daily \textbf{Agile and Scrum} ceremonies and worked as a Scrum Master for story refinement and planning.
+    }
+
+  \resumeItemListEnd{}
+
+  \resumeQuadHeadingChild
+    {Internship at Cognizant}{Mar 2021 -- May 2021}
+
+  \resumeItemListStart{}
+
+    \resumeItem{
+      Completed a 2-month software testing training program, acquiring knowledge of testing methodologies, processes, and tools.
+    }
+
+  \resumeItemListEnd{}
+
+\resumeHeadingListEnd{}
+%---------------------------------------------
+%---------------------------------------------
+
+%-----------EDUCATION-------------------------
+
+\section{Education}
+
+\resumeHeadingListStart{}
+
+  \resumeQuadHeading
+    {Scaler Academy}{}
+    {Java, Data Structures and Web Technologies}{Dec 2022 -- Present}
+
+  \resumeQuadHeading
+    {Sathyabama Institute of Science and Technology}{CGPA: 8.25}
+    {Bachelor of Engineering in Electronics and Communication Engineering}{Aug 2017 -- May 2021}
+
+\resumeHeadingListEnd{}
+
+%---------------------------------------------
+
+%-----------PROJECTS--------------------------
+
+\section{Projects}
+
+\resumeHeadingListStart{}
+
+  \resumeTrioHeading
+    {\href{https://github.com/RohithKarnati/BookMyShow_Clone}
+    {\uline{Book My Show Clone}}}
+    {Java, Low Level Design, Spring Boot, Spring Framework, Git}
+    {\href{https://github.com/RohithKarnati/BookMyShow_Clone}
+    {\uline{Source Code}}}
+
+  \resumeItemListStart{}
+
+    \resumeItem{
+      Designed and implemented a scalable backend architecture using \textbf{Low-Level Design} principles, emphasizing clean code and separation of concerns.
+    }
+
+    \resumeItem{
+      Leveraged design patterns including Factory, Singleton, and MVC to improve code maintainability, flexibility, and extensibility.
+    }
+
+    \resumeItem{
+      Integrated \textbf{Lombok} to reduce boilerplate code and Maven for project build management and dependency resolution.
+    }
+
+    \resumeItem{
+      Utilized Spring dependencies for IoC (\textbf{Inversion of Control}) and Dependency Injection to ensure loose coupling and testability.
+    }
+
+    \resumeItem{
+      Configured and managed MySQL and SQL Server databases with optimized schemas and queries using \textbf{Spring JPA and JDBC}.
+    }
+
+    \resumeItem{
+      Validated project APIs using \textbf{Postman} and maintained the complete codebase using Git and GitHub.
+    }
+
+  \resumeItemListEnd{}
+
+  \resumeTrioHeading
+    {\href{https://github.com/RohithKarnati/Snake-And-Ladder}
+    {\uline{Snake and Ladder}}}
+    {Java, Spring Boot, Git}
+    {\href{https://github.com/RohithKarnati/Snake-And-Ladder}
+    {\uline{Source Code}}}
+
+  \resumeItemListStart{}
+
+    \resumeItem{
+      Designed and implemented Snake and Ladder game logic while ensuring accurate gameplay and adherence to the rule set.
+    }
+
+    \resumeItem{
+      Created backend game functionality using \textbf{Command Line} interaction to display the game board, player positions, and game status.
+    }
+
+    \resumeItem{
+      Applied object-oriented programming principles to organize the codebase and improve readability and maintainability.
+    }
+
+    \resumeItem{
+      Conducted testing and debugging to identify and resolve functional issues.
+    }
+
+  \resumeItemListEnd{}
+
+  \resumeTrioHeading
+    {\href{https://github.com/RohithKarnati/ParkingLot}
+    {\uline{Parking Lot System}}}
+    {Java, MySQL, Spring Boot}
+    {\href{https://github.com/RohithKarnati/ParkingLot}
+    {\uline{Source Code}}}
+
+  \resumeItemListStart{}
+
+    \resumeItem{
+      Implemented a robust \textbf{backend system} using Java and data structures to manage parking allocation and optimize search operations for vacant spots.
+    }
+
+    \resumeItem{
+      Designed and developed a MySQL database schema to manage parking lot data, vehicle records, and financial transactions.
+    }
+
+    \resumeItem{
+      Applied object-oriented principles to create a modular, scalable, and maintainable architecture.
+    }
+
+    \resumeItem{
+      Hosted the project on GitHub for version control and continuous improvement.
+    }
+
+  \resumeItemListEnd{}
+
+\resumeHeadingListEnd{}
+
+%--------------------------------------------
+
+%--------------SKILLS------------------------
+\section{Technical Skills}
+
+\resumeHeadingListStart{}
+
+  \resumeSectionType
+    {Languages}{:}
+    {Java, Core Java}
+
+  \resumeSectionType
+    {Frameworks}{:}
+    {Spring Boot, Spring MVC, Spring Framework, Microservices, JPA, Hibernate}
+
+  \resumeSectionType
+    {APIs \& Security}{:}
+    {REST APIs, OAuth2, OIDC, JWT, mTLS, User based entitlements, Authorization/Client Credentials OIDC Flow}
+
+  \resumeSectionType
+    {Databases}{:}
+    {SingleStore, MSSQL, MongoDB, Sybase, MySQL}
+
+  \resumeSectionType
+    {DevOps}{:}
+    {Docker, Jenkins, CI/CD, Linux, Infrastructure Automation, Load Balancing}
+
+  \resumeSectionType
+    {Observability}{:}
+    {OpenTelemetry, Loki, Logging, Monitoring, Autosys}
+
+  \resumeSectionType
+    {Engineering}{:}
+    {Data Structures and Algorithms, Object-Oriented Programming, Low-Level Design, Design Patterns, Multithreading, Distributed Systems}
+
+  \resumeSectionType
+    {Version Control}{:}
+    {Git, GitHub}
+
+\resumeHeadingListEnd{}
+
+%--------------------------------------------
+
+%----------------CERTIFICATIONS-------------
+
+\section{Certifications}
+
+\resumeItemListStart{}
+
+  \resumeItem{
+    \href{https://moonshot.scaler.com/s/sl/imcQfqYo1F}
+    {\uline{Data Structures and Algorithms by Scaler}}
+  }
+
+  \resumeItem{
+    \href{https://moonshot.scaler.com/s/sl/fDVWC5kDGe}
+    {\uline{Java by Scaler Academy}}
+  }
+
+  \resumeItem{
+    \href{https://moonshot.scaler.com/s/sl/zhjJkPHZCy}
+    {\uline{Databases and SQL by Scaler}}
+  }
+
+  \resumeItem{
+    \href{https://www.coursera.org/account/accomplishments/certificate/64U7TVP9DTU7}
+    {\uline{Introduction to Back-End Development by META}}
+  }
+
+\resumeItemListEnd{}
+
+%--------------------------------------------
+
+%----------------ACHIEVEMENTS---------------
+
+\section{Achievements}
+
+\resumeItemListStart{}
+
+  \resumeItem{
+    Worked as Vice-President of the Mathematics Club at Sathyabama Institute of Science and Technology during final year.
+  }
+
+  \resumeItem{
+    \href{https://drive.google.com/file/d/1T_O-acXNw9RvcqzxMPcjgzA6jv6h4o-g/view?usp=sharing}
+    {\uline{Qualified in CodeVita 2020 Season 9 with All India Rank 1520}}
+  }
+
+\resumeItemListEnd{}
+
+%--------------------------------------------
+
+\end{document}

@@ -18,8 +18,8 @@ public class ProfileService {
     public static final String GITHUB_USERNAME = "RohithKarnati";
     public static final String GITHUB_PROFILE_URL = "https://github.com/" + GITHUB_USERNAME;
 
-    private static final String NAME = "Rohith Kumar";
-    private static final String ROLE = "Senior Backend Engineer";
+    private static final String NAME = "Rohith Kumar Karnati";
+    private static final String ROLE = "Software Engineer";
     private static final String FOCUS = "Performance & Scalability";
     private static final String LOCATION = "Bengaluru, India";
     private static final String EMAIL = "rohithkumar0902@gmail.com";
@@ -85,8 +85,8 @@ public class ProfileService {
     /** Plain-text professional narrative, used by Developer Mode (about.txt / `about`). */
     public String getAboutText() {
         return """
-                I'm Rohith Kumar, a Senior Backend Engineer with 5+ years of experience
-                building and scaling high-performance distributed systems — designing
+                I'm Rohith Kumar Karnati, a backend-focused software engineer with 5+ years
+                of experience building and scaling high-performance distributed systems —
                 microservices that handle 1,500+ RPS and support 500+ downstream clients
                 across three regions at <150 ms average latency.
 
@@ -96,9 +96,10 @@ public class ProfileService {
                 production systems running under load.
 
                 I hold a B.E. in Electronics & Communication Engineering and I'm currently
-                a Senior Backend Engineer working on Morgan Stanley's Datalink platform —
-                a microservices data-abstraction layer serving 500+ downstream clients at
-                <150 ms average latency and distributing 50M+ rows per day.""";
+                a Software Engineer at Wissen Technology, working on Morgan Stanley's
+                Datalink platform — a microservices data-abstraction layer serving 500+
+                downstream clients at <150 ms average latency and distributing 50M+ rows
+                per day.""";
     }
 
     /** Employment / deployment history, sourced from resume. */
@@ -106,12 +107,16 @@ public class ProfileService {
         return List.of(
                 new ExperienceEntry(
                         "PRODUCTION",
-                        "Senior Backend Engineer",
+                        "Software Engineer",
                         "Morgan Stanley — FTC via Wissen Technology, Bengaluru",
-                        "Jan 2024 — Present",
+                        "Feb 2024 — Present",
                         List.of(
-                                "Designed a multi-layered microservices architecture serving 500+ downstream clients across three regions (Tokyo, London and New York), sustaining 1,500+ RPS at <150 ms average latency.",
-                                "Re-engineered a blocking REST endpoint into a streaming bulk service handling 10,000+ identifiers per request, delivering a 300%+ throughput improvement.",
+                                "Extended an existing multi-layered microservices platform serving 500+ downstream clients across three regions (Tokyo, London and New York), sustaining 1,500+ RPS at <150 ms average latency.",
+                                "Designed and built AuthService, extending OAuth2 from system-to-system client credentials to the Authorization Code flow so 20K+ human users could query calendar and trading-hours data securely.",
+                                "Designed and built the Gateway service: an mTLS and cloud-IdP OAuth2 reach-back path that gets past firewall restrictions while staying portable and secure.",
+                                "Built BulkService under the architect's guidance, replacing a blocking REST endpoint with a streaming service that handles 10,000+ identifiers per request, a 300%+ throughput improvement.",
+                                "Built REST APIs for exact-match, cross-reference and criteria-based queries, routing each request to the right backing store across SingleStore, MSSQL, MongoDB and Sybase.",
+                                "Replaced an Azure Spring Apps routing proxy (client cloud → our cloud → on-premises) by moving the reach-back logic into the client-side application, removing redundant cloud infrastructure.",
                                 "Operated the production Linux fleet and end-to-end CI/CD with Docker and Jenkins across three regions.",
                                 "Shipped production releases for a platform distributing 50M+ rows per day.",
                                 "Built OpenTelemetry and Loki observability with Autosys health monitoring to detect unhealthy instances before customer impact."
@@ -147,74 +152,67 @@ public class ProfileService {
     }
 
     public static final String PROJECT_CATEGORY_FEATURED = "Featured";
-    public static final String PROJECT_CATEGORY_FUNDAMENTALS = "Practice / Fundamentals";
+    public static final String PROJECT_CATEGORY_PRACTICE = "LLD Practice";
+    public static final String PROJECT_CATEGORY_IN_PROGRESS = "In Progress";
 
-    /** Portfolio projects, sourced from resume + this repository itself. */
+    private static final String GITHUB_REPO = GITHUB_PROFILE_URL + "/";
+
+    /**
+     * Portfolio projects. Order matters: the dashboard renders Featured, then LLD Practice,
+     * then In Progress, so unfinished work never sits at the top.
+     */
     public List<ProjectEntry> getProjects() {
         return List.of(
-                // TODO(Rohith): set the GitHub URL and flip placeholder to false once the repo is public.
-                // TODO(Rohith): add measured benchmark results (e.g. redirect p50/p99, RPS) to the approach
-                //               text once you have them. Don't publish numbers until they're measured.
+                new ProjectEntry(
+                        "This Portfolio: a Spring Boot Terminal",
+                        PROJECT_CATEGORY_FEATURED,
+                        "The backend behind this site: a server-rendered dashboard plus a Linux-style "
+                                + "terminal whose every command runs on the server, with live metrics.",
+                        "Wanted a personal site that shows backend engineering in the running system itself, "
+                                + "not a templated frontend showcase.",
+                        "Architecture: Thymeleaf renders the dashboard from one ProfileService, so the page, "
+                                + "the terminal and the API never disagree. The terminal posts each command to "
+                                + "/api/developer/terminal, where a CommandRegistry dispatches it to a "
+                                + "TerminalCommand bean against an in-memory virtual filesystem. GitHub data comes "
+                                + "through a reactive WebClient, cached in Caffeine so page loads never hit GitHub's "
+                                + "rate limit. The `metrics` command reads request counts, p95 latency and uptime "
+                                + "from Micrometer, and a startup warm-up keeps the first command fast.",
+                        List.of("Java 21", "Spring Boot", "Actuator / Micrometer", "WebFlux", "Caffeine",
+                                "Thymeleaf", "Docker"),
+                        List.of(new ProjectEntry.Link("View on GitHub", GITHUB_REPO + "backend-portfolio")),
+                        false
+                ),
+                new ProjectEntry(
+                        "Low-Level Design Practice",
+                        PROJECT_CATEGORY_PRACTICE,
+                        "Three classic LLD exercises, built to practise object modelling and clean "
+                                + "separation of concerns: BookMyShow, Parking Lot and Snake and Ladder.",
+                        "Interview-style design problems: model a domain cleanly instead of reaching for "
+                                + "ad-hoc CRUD logic.",
+                        "BookMyShow models movies, shows, seats and payments as JPA entities on MySQL. Parking "
+                                + "Lot uses data structures for fast vacant-spot lookup on a multi-level lot. Snake "
+                                + "and Ladder is a CLI game with tests for rule adherence.",
+                        List.of("Java", "Spring Boot", "Spring Data JPA", "MySQL", "OOP", "Design Patterns"),
+                        List.of(
+                                new ProjectEntry.Link("BookMyShow", GITHUB_REPO + "BookMyShow_Clone"),
+                                new ProjectEntry.Link("Parking Lot", GITHUB_REPO + "ParkingLot"),
+                                new ProjectEntry.Link("Snake and Ladder", GITHUB_REPO + "Snake-And-Ladder")
+                        ),
+                        false
+                ),
+                // TODO(Rohith): once the repo is public with a README, design note and measured benchmarks
+                //               (redirect p50/p99, RPS), add the link, set placeholder to false and move it to Featured.
                 new ProjectEntry(
                         "URL Shortener with Redis",
-                        PROJECT_CATEGORY_FEATURED,
-                        "A URL shortening service with Redis-backed redirects. Work in progress.",
+                        PROJECT_CATEGORY_IN_PROGRESS,
+                        "A URL shortening service with Redis-backed redirects.",
                         "Redirects are read-heavy and latency-sensitive, so the lookup path should stay fast "
                                 + "as traffic grows.",
                         "Spring Boot service using Redis for short-code lookups, with the full stack runnable "
-                                + "locally via Docker Compose. Design notes and benchmark results will be added here.",
+                                + "locally via Docker Compose.",
                         List.of("Java 21", "Spring Boot", "Redis", "Docker Compose"),
-                        null,
+                        List.of(),
                         true
-                ),
-                new ProjectEntry(
-                        "Book My Show Clone",
-                        PROJECT_CATEGORY_FUNDAMENTALS,
-                        "A ticket-booking domain model built around clean Low-Level Design and OOP principles.",
-                        "Wanted to practice designing a scalable booking system with proper LLD instead of a monolithic CRUD app.",
-                        "Modeled the booking domain — movies, shows, seats, payments — as JPA entities with Spring Boot "
-                                + "and Spring Data JPA against MySQL, applying LLD principles to keep the entity "
-                                + "relationships clean.",
-                        List.of("Java", "Spring Boot", "Low-Level Design", "MySQL"),
-                        "https://github.com/RohithKarnati/BookMyShow_Clone",
-                        false
-                ),
-                new ProjectEntry(
-                        "Parking Lot System",
-                        PROJECT_CATEGORY_FUNDAMENTALS,
-                        "A backend service that manages parking allocation and vacant-spot search for a multi-level lot.",
-                        "Needed an OOP-modeled system to track vehicles, spot availability and payments without ad-hoc logic.",
-                        "Modeled the domain in Java with data structures for fast spot lookup, backed by a MySQL "
-                                + "schema for vehicle records and transactions.",
-                        List.of("Java", "MySQL", "OOP"),
-                        "https://github.com/RohithKarnati/ParkingLot",
-                        false
-                ),
-                new ProjectEntry(
-                        "Snake and Ladder",
-                        PROJECT_CATEGORY_FUNDAMENTALS,
-                        "A command-line implementation of Snake and Ladder with full game-state management.",
-                        "Wanted a small, self-contained project to practice clean OOP game logic end-to-end.",
-                        "Built the board, dice and player-turn logic in Java, exposed through a CLI, "
-                                + "with tests to catch rule-adherence bugs.",
-                        List.of("Java", "OOP"),
-                        "https://github.com/RohithKarnati/Snake-And-Ladder",
-                        false
-                ),
-                new ProjectEntry(
-                        "Backend Portfolio Platform",
-                        PROJECT_CATEGORY_FUNDAMENTALS,
-                        "The backend behind this site — a Spring Boot service that renders a "
-                                + "server-side dashboard and exposes a small REST API.",
-                        "Wanted a personal site that reflects backend engineering work instead "
-                                + "of a templated frontend showcase.",
-                        "Server-rendered with Thymeleaf, GitHub profile data fetched via a "
-                                + "reactive WebClient and cached with Caffeine to avoid hitting "
-                                + "GitHub's rate limits on every page load. Clean controller / "
-                                + "service / DTO separation.",
-                        List.of("Java 21", "Spring Boot", "WebFlux", "Caffeine", "Thymeleaf", "Gradle"),
-                        "https://github.com/RohithKarnati/backend-portfolio",
-                        false
                 )
         );
     }
@@ -242,7 +240,6 @@ public class ProfileService {
         return List.of(
                 new TechCategory("Backend", List.of("Java", "Spring Boot", "Spring MVC", "Microservices", "JPA / Hibernate")),
                 new TechCategory("APIs & Security", List.of("REST APIs", "OAuth2 / OIDC", "JWT", "mTLS")),
-                new TechCategory("Messaging & Streaming", List.of("Kafka", "Kafka Streams", "GlobalKTable")),
                 new TechCategory("Data & Caching", List.of("SingleStore", "MSSQL", "MongoDB", "Sybase", "MySQL", "Redis")),
                 new TechCategory("Cloud & DevOps", List.of("Azure", "Docker", "Jenkins", "CI/CD", "Linux")),
                 new TechCategory("Observability", List.of("OpenTelemetry", "Loki", "Autosys")),

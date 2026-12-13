@@ -92,7 +92,7 @@ public class HelpCommand implements TerminalCommand, RegistryAware {
                   resume      Resume
 
                 System
-                  metrics     Portfolio application metrics
+                  metrics     Live server metrics: requests, p95 latency, uptime
                   uptime      How long this server has been running
                   uname       System information
                   date        Current date and time

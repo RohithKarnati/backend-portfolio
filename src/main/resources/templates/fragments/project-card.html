@@ -27,9 +27,11 @@
         <li class="pill" th:each="tech : ${project.techStack}" th:text="${tech}">Tech</li>
     </ul>
 
-    <a th:if="${!project.placeholder and project.githubUrl != null}" class="project-link" th:href="${project.githubUrl}"
-       target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-    <span th:if="${project.placeholder or project.githubUrl == null}" class="project-link project-link-disabled">Repository link coming soon</span>
+    <div th:if="${!project.placeholder and !#lists.isEmpty(project.links)}" class="project-links">
+        <a th:each="link : ${project.links}" class="project-link" th:href="${link.url}"
+           target="_blank" rel="noopener noreferrer" th:text="${link.label} + ' ↗'">View on GitHub ↗</a>
+    </div>
+    <span th:if="${project.placeholder or #lists.isEmpty(project.links)}" class="project-link project-link-disabled">Repository link coming soon</span>
 </article>
 
 </body>

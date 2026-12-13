@@ -3,6 +3,8 @@
 
     const HOME = "/home/rohith";
     const TERMINAL_ENDPOINT = "/api/developer/terminal";
+    // Only show the indicator when a response is slow, so fast replies don't flicker.
+    const PENDING_INDICATOR_DELAY_MS = 250;
 
     const output = document.getElementById("terminalOutput");
     const input = document.getElementById("terminalInput");
@@ -53,13 +55,32 @@
         appendLine(lines.join("\n"));
     }
 
+    function showPendingIndicator() {
+        const line = document.createElement("pre");
+        line.className = "line line-pending";
+        line.textContent = "connecting…";
+        output.appendChild(line);
+        output.scrollTop = output.scrollHeight;
+        return line;
+    }
+
     async function runOnBackend(commandLine) {
+        let pendingLine = null;
+        const pendingTimer = setTimeout(() => {
+            pendingLine = showPendingIndicator();
+        }, PENDING_INDICATOR_DELAY_MS);
+        const clearPending = () => {
+            clearTimeout(pendingTimer);
+            if (pendingLine) pendingLine.remove();
+        };
+
         try {
             const response = await fetch(TERMINAL_ENDPOINT, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ command: commandLine, path: currentPath })
             });
+            clearPending();
 
             if (!response.ok) {
                 appendLine("terminal: unexpected server response (" + response.status + ")", "line-error");
@@ -75,6 +96,7 @@
                 updatePrompt();
             }
         } catch (err) {
+            clearPending();
             appendLine("terminal: unable to reach server", "line-error");
         }
     }

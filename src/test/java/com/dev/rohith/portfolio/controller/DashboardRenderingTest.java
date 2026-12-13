@@ -53,7 +53,7 @@ class DashboardRenderingTest {
                 .contains("name=\"viewport\"")
                 .contains("name=\"description\"")
                 .contains("name=\"theme-color\"")
-                .contains("<title>Rohith Kumar | Senior Backend Engineer (Java / Spring Boot)</title>")
+                .contains("<title>Rohith Kumar Karnati | Backend Software Engineer (Java / Spring Boot)</title>")
                 .contains("property=\"og:title\"")
                 .contains("property=\"og:description\"");
     }
@@ -68,17 +68,28 @@ class DashboardRenderingTest {
     }
 
     @Test
-    void featuredProjectRendersAbovePracticeGroup() throws Exception {
+    void projectsRenderFeaturedThenLldPracticeThenInProgress() throws Exception {
         String html = renderDashboard();
 
-        int featured = html.indexOf("URL Shortener with Redis");
-        int practiceHeading = html.indexOf("Practice / Fundamentals");
+        int featured = html.indexOf("This Portfolio: a Spring Boot Terminal");
+        int practice = html.indexOf("Low-Level Design Practice");
+        int inProgress = html.indexOf("URL Shortener with Redis");
         assertThat(featured).isPositive();
-        assertThat(practiceHeading).isGreaterThan(featured);
-        for (String practice : new String[]{"Book My Show Clone", "Parking Lot System", "Snake and Ladder",
-                "Backend Portfolio Platform"}) {
-            assertThat(html.indexOf(practice)).as(practice).isGreaterThan(practiceHeading);
-        }
+        assertThat(practice).isGreaterThan(featured);
+        assertThat(inProgress).isGreaterThan(practice);
+
+        // The grouped LLD card links each practice repo.
+        assertThat(html).contains("github.com/RohithKarnati/BookMyShow_Clone",
+                "github.com/RohithKarnati/ParkingLot", "github.com/RohithKarnati/Snake-And-Ladder");
+    }
+
+    @Test
+    void contentMatchesEmploymentRecord() throws Exception {
+        String html = renderDashboard();
+
+        assertThat(html).contains("Rohith Kumar Karnati", "Feb 2024 — Present", "Software Engineer");
+        assertThat(html).doesNotContain("Senior Backend Engineer", "Jan 2024", "Kafka", "CodeVita",
+                "Mathematics Club", "Designed a multi");
     }
 
     @Test

@@ -164,8 +164,20 @@ public class TerminalContentService {
                 entry.description(),
                 entry.problem(),
                 entry.approach(),
-                entry.githubUrl() != null ? entry.githubUrl() : "Coming soon"
+                renderLinks(entry)
         );
+    }
+
+    private static String renderLinks(ProjectEntry entry) {
+        if (entry.links().isEmpty()) {
+            return "Coming soon";
+        }
+        if (entry.links().size() == 1) {
+            return entry.links().get(0).url();
+        }
+        return entry.links().stream()
+                .map(link -> link.label() + ": " + link.url())
+                .collect(Collectors.joining("\n"));
     }
 
     public String renderAllProjects() {

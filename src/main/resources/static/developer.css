@@ -112,6 +112,19 @@ body.terminal-bg {
     color: var(--term-error);
 }
 
+.line-pending {
+    color: var(--term-muted);
+    animation: pending-pulse 1s ease-in-out infinite;
+}
+
+@keyframes pending-pulse {
+    50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .line-pending { animation: none; }
+}
+
 .terminal-input-row {
     display: flex;
     align-items: center;

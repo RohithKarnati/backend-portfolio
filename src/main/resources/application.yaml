@@ -1,6 +1,10 @@
 spring:
   application:
     name: portfolio
+  mvc:
+    servlet:
+      # Initialise the DispatcherServlet at startup instead of on the first request.
+      load-on-startup: 1
 
 server:
   port: ${PORT:9000}
@@ -10,3 +14,13 @@ management:
     web:
       exposure:
         include: health,info
+  metrics:
+    distribution:
+      # Publish a p95 for request latency, read by the terminal's `metrics` command.
+      percentiles:
+        http.server.requests: 0.95
+      # Rolling window the p95 covers.
+      expiry:
+        http.server.requests: 10m
+      buffer-length:
+        http.server.requests: 5

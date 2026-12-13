@@ -4,18 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rohith Kumar | Senior Backend Engineer (Java / Spring Boot)</title>
+    <title>Rohith Kumar Karnati | Backend Software Engineer (Java / Spring Boot)</title>
     <meta name="description"
-          content="Rohith Kumar, Senior Backend Engineer (Java / Spring Boot). Builds and scales microservices: 1,500+ RPS, 500+ downstream clients, &lt;150 ms average latency, across three regions.">
+          content="Rohith Kumar Karnati, backend software engineer (Java / Spring Boot). Builds and scales microservices: 1,500+ RPS, 500+ downstream clients, &lt;150 ms average latency, across three regions.">
     <link rel="canonical" href="https://rohithkarnati.com/">
 
     <!-- Open Graph / social previews -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Rohith Kumar">
+    <meta property="og:site_name" content="Rohith Kumar Karnati">
     <meta property="og:url" content="https://rohithkarnati.com/">
-    <meta property="og:title" content="Rohith Kumar | Senior Backend Engineer (Java / Spring Boot)">
+    <meta property="og:title" content="Rohith Kumar Karnati | Backend Software Engineer (Java / Spring Boot)">
     <meta property="og:description"
-          content="Rohith Kumar, Senior Backend Engineer (Java / Spring Boot). Builds and scales microservices: 1,500+ RPS, 500+ downstream clients, &lt;150 ms average latency, across three regions.">
+          content="Rohith Kumar Karnati, backend software engineer (Java / Spring Boot). Builds and scales microservices: 1,500+ RPS, 500+ downstream clients, &lt;150 ms average latency, across three regions.">
     <meta property="og:image" content="https://rohithkarnati.com/images/favicon.png">
     <meta name="twitter:card" content="summary">
 
@@ -32,7 +32,7 @@
 <!-- NAVIGATION -->
 <header class="site-nav">
     <div class="nav-inner">
-        <a class="nav-logo" href="#top" th:text="${name}">Rohith Kumar</a>
+        <a class="nav-logo" href="#top" th:text="${name}">Rohith Kumar Karnati</a>
 
         <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
             <span></span><span></span><span></span>
@@ -56,14 +56,14 @@
     <section class="hero">
         <div class="hero-left">
             <h1 class="hero-title">
-                <span class="hero-title-line">Senior Backend</span>
+                <span class="hero-title-line">Backend</span>
                 <span class="hero-title-line">Engineer<span class="accent-dot">.</span></span>
             </h1>
 
             <p class="hero-description">
-                Senior Backend Engineer specializing in <span class="highlight">Java, Spring Boot, Microservices</span>
-                and DevOps automation. I enjoy solving complex engineering problems and building reliable
-                systems that perform at scale.
+                Building reference-data APIs for Morgan Stanley at <span class="highlight">1,500+ RPS and under
+                150 ms</span>, serving 500+ downstream clients across Tokyo, London and New York, with
+                <span class="highlight">Java, Spring Boot and microservices</span>.
             </p>
 
             <div class="hero-actions">
@@ -96,8 +96,8 @@
         <div class="about-grid">
             <div class="about-text">
                 <p>
-                    I'm a Senior Backend Engineer with 5+ years of experience building and scaling
-                    high-performance distributed systems — designing microservices that handle
+                    I'm a backend-focused software engineer with 5+ years of experience building and
+                    scaling high-performance distributed systems — microservices that handle
                     1,500+ RPS and support 500+ downstream clients across three regions at
                     &lt;150 ms average latency.
                 </p>
@@ -108,7 +108,7 @@
                 </p>
                 <p>
                     I hold a B.E. in Electronics &amp; Communication Engineering and I'm currently a
-                    Senior Backend Engineer working on Morgan Stanley's Datalink platform — a
+                    Software Engineer at Wissen Technology, working on Morgan Stanley's Datalink platform — a
                     microservices data-abstraction layer serving 500+ downstream clients at
                     &lt;150 ms average latency and distributing 50M+ rows per day.
                 </p>
@@ -174,7 +174,7 @@
             </div>
             <div class="highlight-card">
                 <h3>Microservices</h3>
-                <p>Designed a multi-service architecture — auth, data, bulk, gateway — secured with OAuth2/OIDC and JWT.</p>
+                <p>Extended a multi-service platform (auth, data, bulk, gateway): designed AuthService and the Gateway service, and built BulkService. Secured with OAuth2/OIDC, JWT and mTLS.</p>
             </div>
             <div class="highlight-card">
                 <h3>Production Debugging</h3>
@@ -182,7 +182,7 @@
             </div>
             <div class="highlight-card">
                 <h3>System Design</h3>
-                <p>Redesigned a costly cloud-routing architecture, cutting redundant infrastructure while keeping it secure.</p>
+                <p>Retired an Azure Spring Apps routing proxy by moving reach-back logic client-side, cutting redundant cloud infrastructure while keeping it secure.</p>
             </div>
         </div>
     </section>
@@ -269,12 +269,23 @@
         </div>
 
         <div class="subsection-header">
-            <h3 class="subsection-title">Practice / Fundamentals</h3>
-            <p class="subsection-subtitle">Smaller projects built to practise low-level design, OOP and Spring Boot fundamentals — not production systems.</p>
+            <h3 class="subsection-title">LLD Practice</h3>
+            <p class="subsection-subtitle">Standard low-level design exercises, grouped together. Practice, not production systems.</p>
         </div>
 
         <div class="projects-grid">
-            <th:block th:each="project : ${projects}" th:if="${project.category == 'Practice / Fundamentals'}">
+            <th:block th:each="project : ${projects}" th:if="${project.category == 'LLD Practice'}">
+                <div th:replace="~{fragments/project-card :: projectCard(${project})}"></div>
+            </th:block>
+        </div>
+
+        <div class="subsection-header">
+            <h3 class="subsection-title">In Progress</h3>
+            <p class="subsection-subtitle">Being built now. Benchmarks and a design note will land with the repository.</p>
+        </div>
+
+        <div class="projects-grid">
+            <th:block th:each="project : ${projects}" th:if="${project.category == 'In Progress'}">
                 <div th:replace="~{fragments/project-card :: projectCard(${project})}"></div>
             </th:block>
         </div>
@@ -322,14 +333,6 @@
             <li class="interest-chip">Query Optimization</li>
             <li class="interest-chip">Learning New Technologies</li>
         </ul>
-
-        <div class="achievements">
-            <span class="achievements-label">Achievements</span>
-            <ul>
-                <li>Vice-President, Mathematics Club — Sathyabama Institute of Science and Technology</li>
-                <li>CodeVita 2020 (Season 9) — All India Rank 1520</li>
-            </ul>
-        </div>
     </section>
 
     <!-- PERSONAL INFO / CONTACT -->
@@ -364,7 +367,7 @@
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
-            <div class="footer-name" th:text="${name}">Rohith Kumar</div>
+            <div class="footer-name" th:text="${name}">Rohith Kumar Karnati</div>
             <div class="footer-role" th:text="${role}">Backend Engineer</div>
         </div>
 
